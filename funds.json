@@ -1,6 +1,6 @@
 {
  "asOf": "2026-12-04",
- "fetchedAt": "2026-12-07T09:32:07.268Z",
+ "fetchedAt": "2026-12-08T11:41:52.794Z",
  "source": "Finnomena",
  "count": 25,
  "items": [
@@ -387,7 +387,7 @@
   {
    "code": "AIA-TCA",
    "name": "กองทุนเปิด เอไอเอ คอนเวนชั่นนอล อโลเคชั่น ฟันด์",
-   "category": "กองทุนรวมแบบผสมเสี่ยงต่ำ (Conservative)",
+   "category": "กองทุนรวมแบบผสมสมดุล (Moderate)",
    "nav": 11.2763,
    "navDate": "2026-12-04",
    "chg1d": -0.15,
@@ -399,7 +399,7 @@
    "ret5y": null,
    "sharpe1y": 1.118,
    "maxdd1y": -2.329,
-   "rank1y": 5,
+   "rank1y": 25,
    "aum": 168189143.3,
    "url": "https://www.finnomena.com/fund/AIA-TCA"
   },
@@ -437,7 +437,7 @@
    "ret5y": 2.20908,
    "sharpe1y": 1.192,
    "maxdd1y": -7.121,
-   "rank1y": 50,
+   "rank1y": 75,
    "aum": 2026735672.93,
    "url": "https://www.finnomena.com/fund/AIA-THDIS"
   },
