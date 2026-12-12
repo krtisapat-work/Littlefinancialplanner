@@ -36,7 +36,10 @@ body.agent .lockbtn{display:none}
 .tab.on{background:var(--red);color:#fff;box-shadow:0 4px 14px rgba(211,17,69,.28)}
 .tab-back{display:none}
 body.agent .tab-back{display:block}
+@media(min-width:861px){.tabs{flex-wrap:wrap}.tab{flex:1 1 auto;padding:12px 10px;font-size:14px;white-space:nowrap}}
+@media(max-width:860px){.tabs{overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding-inline:18px}.tabs::-webkit-scrollbar{display:none}.tab{flex:0 0 auto;white-space:nowrap;padding:11px 14px!important;min-height:44px}}
 .panel{display:none}.panel.on{display:block}
+.ai-load{padding:40px 0;text-align:center;color:var(--mut)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 16px}
 .chip{padding:7px 14px;border-radius:20px;background:#eceef2;cursor:pointer;font-size:13px;font-weight:600;color:var(--mut);user-select:none}
 .chip.on{background:var(--ink);color:#fff}
@@ -208,7 +211,7 @@ tfoot td{font-weight:800;background:#fbfbfc;border-top:2px solid var(--red)}
 @media print{
  .print-head{display:block;font-size:13px;color:#333;margin-bottom:10px;border-bottom:1px solid #ddd;padding-bottom:6px}
  body{background:#fff}
- header .hright,.tabs,#p-cat,#p-back,.agentonly,.toolbar,.no-print,.foot,.b-rm{display:none!important}
+ header .hright,.tabs,#p-cna,#p-expert,#p-policy,#p-cat,#p-back,.agentonly,.toolbar,.no-print,.foot,.b-rm{display:none!important}
  #p-quote{display:block!important}
  .qwrap,.sumcard,.vizcard,.bencard{box-shadow:none;border-color:#ccc}
  td input,td select{border:none;background:none;-webkit-appearance:none;appearance:none}
@@ -319,6 +322,7 @@ body.agent .agentonly{display:block}
 @media(max-width:700px){.modal .l9grid{grid-template-columns:1fr}.modal{padding:16px}}
 .card .btns{flex-wrap:wrap}
 </style>
+<link rel="stylesheet" href="ai/ai.css?v=1">
 </head>
 <body>
 <header>
@@ -339,9 +343,12 @@ body.agent .agentonly{display:block}
  <div class="tabs">
   <div class="tab on" data-tab="cat" onclick="switchTab('cat')">แบบประกัน</div>
   <div class="tab" data-tab="quote" onclick="switchTab('quote')">แผนของคุณ <span id="selCount" class="pill">0</span></div>
+  <div class="tab" data-tab="cna" onclick="switchTab('cna')">วิเคราะห์ความต้องการ</div>
   <div class="tab" data-tab="funds" onclick="switchTab('funds')">กองทุน</div>
   <div class="tab" data-tab="tax" onclick="switchTab('tax')">วางแผนภาษี</div>
   <div class="tab" data-tab="health" onclick="switchTab('health')">🩺 ตรวจสุขภาพ</div>
+  <div class="tab tab-back" data-tab="expert" onclick="switchTab('expert')">AIA Expert</div>
+  <div class="tab tab-back" data-tab="policy" onclick="switchTab('policy')">สรุปกรมธรรม์</div>
   <div class="tab tab-back" data-tab="back" onclick="switchTab('back')">🔐 หลังบ้าน (เบี้ย+คอม)</div>
  </div>
 
@@ -519,6 +526,11 @@ body.agent .agentonly{display:block}
   </details>
  </div>
 
+ <!-- AI for FA: โค้ดอยู่ในโฟลเดอร์ ai/ โหลดเมื่อเปิดแท็บ -->
+ <div class="panel ai" id="p-cna"><div id="cnaRoot" class="ai-load">กำลังโหลด</div></div>
+ <div class="panel ai" id="p-expert"><div id="expertRoot" class="ai-load">กำลังโหลด</div></div>
+ <div class="panel ai" id="p-policy"><div id="policyRoot" class="ai-load">กำลังโหลด</div></div>
+
  <div class="panel" id="p-back">
   <div class="hint">โหมดหลังบ้านสำหรับตัวแทนเท่านั้น · แก้ทุน/แบบชำระ/เบี้ยที่นี่หรือแท็บ "แผนของคุณ" ได้ทั้งคู่ (ข้อมูลชุดเดียวกัน) · "คอมรวมทั้งสัญญา" คิดตามจำนวนปีที่ตารางคอมมิชชั่นระบุ และคิดจากเบี้ยปีแรกคงที่ · เงื่อนไข rider มีผลกับอัตราคอมของบางแบบ</div>
   <div class="qwrap">
@@ -570,9 +582,12 @@ function lSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){ memStore['l_'+k]=
 
 // ---------- mode ----------
 let mode = sGet('aia_mode')==='agent' ? 'agent' : 'cust';
+let pendingTab='back';   // แท็บที่จะเปิดหลังใส่ PIN
 function applyMode(){
   document.body.classList.toggle('agent', mode==='agent');
   if(mode!=='agent' && document.getElementById('p-back').classList.contains('on')) switchTab('quote');
+  if(mode!=='agent' && ['expert','policy'].some(k=>document.getElementById('p-'+k).classList.contains('on'))) switchTab('cna');
+  if(window.renderCna && document.getElementById('p-cna').classList.contains('on')) renderCna();
   renderBack();
 }
 function unlockAgent(){
@@ -593,7 +608,7 @@ function unlockAgent(){
 }
 function checkPin(){
   const v = document.getElementById('pinInput').value;
-  if(v===AGENT_PIN){ closeModal(); mode='agent'; sSet('aia_mode','agent'); applyMode(); switchTab('back'); }
+  if(v===AGENT_PIN){ closeModal(); mode='agent'; sSet('aia_mode','agent'); applyMode(); const t=pendingTab; pendingTab='back'; switchTab(t); }
   else { document.getElementById('pinErr').textContent='PIN ไม่ถูกต้อง'; document.getElementById('pinInput').value=''; }
 }
 function lockAgent(){ mode='cust'; sSet('aia_mode','cust'); applyMode(); }
@@ -1027,13 +1042,27 @@ function renderByYear(ids){
 
 // ---------- tabs ----------
 function switchTab(name){
-  if(name==='back' && mode!=='agent'){ unlockAgent(); return; }
+  if((name==='back'||name==='expert'||name==='policy') && mode!=='agent'){ pendingTab=name; unlockAgent(); return; }
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on', x.dataset.tab===name));
   document.querySelectorAll('.panel').forEach(x=>x.classList.remove('on'));
   document.getElementById('p-'+name).classList.add('on');
   if(name==='funds') renderFunds();
   if(name==='health') renderHealth();
+  if(AI_FILES[name]) openAi(name);
+  const on=document.querySelector('.tab.on'); if(on&&on.scrollIntoView) on.scrollIntoView({block:'nearest',inline:'center'});
 }
+// ---------- แท็บ AI for FA (โหลดไฟล์ใน ai/ ครั้งแรกที่เปิด) ----------
+const AI_VER='1', AI_FILES={cna:['ui','cna-engine','cna'],expert:['ui','expert'],policy:['ui','policy-deck','policy']}, aiLoaded={};
+function loadAiFile(n){ return aiLoaded[n]||(aiLoaded[n]=new Promise((ok,no)=>{ const t=document.createElement('script'); t.src='ai/'+n+'.js?v='+AI_VER; t.onload=ok; t.onerror=()=>{ delete aiLoaded[n]; t.remove(); no(new Error(n)); }; document.head.appendChild(t); })); }
+async function openAi(name){
+  setHeaderVar();
+  try{ for(const n of AI_FILES[name]) await loadAiFile(n); document.getElementById(name+'Root').classList.remove('ai-load'); if(name==='cna'&&window.renderCna) renderCna(); }
+  catch(e){ document.getElementById(name+'Root').innerHTML='<div class="ai-empty"><b>โหลดแท็บนี้ไม่สำเร็จ</b><p>ตรวจอินเทอร์เน็ต แล้วกดลองใหม่</p><button type="button" class="ai-btn pri" onclick="openAi(\''+name+'\')">ลองใหม่</button></div>'; }
+}
+function setHeaderVar(){ const h=document.querySelector('header'); document.documentElement.style.setProperty('--hdh',(getComputedStyle(h).position==='sticky'?h.offsetHeight:0)+'px'); }
+addEventListener('resize',setHeaderVar);
+// แท็บกดด้วยคีย์บอร์ดได้
+document.querySelectorAll('.tabs .tab').forEach(t=>{ t.tabIndex=0; t.setAttribute('role','button'); t.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); t.click(); } }); });
 document.getElementById('cAge').addEventListener('input',()=>{renderQuote();renderBack();});
 document.getElementById('cGender').addEventListener('change',()=>{renderQuote();renderBack();});
 function saveAgentName(){ lSet('aia_agent_name', document.getElementById('agentName').value); renderQuote(); }
