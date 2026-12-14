@@ -681,6 +681,7 @@ function commYears(item){
     if(r.premMin!==undefined && pr<r.premMin) continue;
     if(r.premMax!==undefined && pr>r.premMax) continue;
     if(r.rider!==undefined && r.rider!==(item.rider||"low")) continue;
+    if(r.plans!==undefined && !r.plans.includes(item.plan||((DATA.premiums[item.id]||{}).plans||[{}])[0].key)) continue;
     if(r.ageMin!==undefined && c.age<r.ageMin) continue;
     if(r.ageMax!==undefined && c.age>r.ageMax) continue;
     return r.years;
@@ -1590,7 +1591,7 @@ const PLINK = {"20pay_life":{"br":"https://www.aia.co.th/content/dam/th-wise/ima
 
 /* ===== เพิ่ม 14 ธ.ค. 2569 (v15.3): AIA Max 3 Index 8/15, AIA Saving Sure, AIA Premier Income
    ที่มา: โบรชัวร์สาธารณะบน aia.co.th SU0215479-12/2026, SU0215450-21/09/2023, SU0215478-11/2026
-   ไม่มีอัตราคอมมิชชั่นของ 3 แบบนี้ หลังบ้านจึงแสดง "–" ===== */
+   อัตราคอมมิชชั่นอยู่ในบล็อก commission 9 ธ.ค. 2569 ===== */
 (function(){
   const B='https://www.aia.co.th/content/dam/th-wise/docs/';
   const add=[
@@ -1743,6 +1744,26 @@ function li999Years(age){ return Math.max(1, 99 - age); }   /* ปีกรม�
       {rider:'low',  ageMin:61, ageMax:65, years:[ 5, 3,2,1,1,1,1,1,1]}
     ]
   };
+})();
+
+/* ===== ตารางคอมมิชชั่น ข้อมูล ณ 9 ธ.ค. 2569: เพิ่ม 3 แบบใหม่ และแก้อัตรายูนิตลิงก์กับ Health Happy ให้ตรงตาราง ===== */
+(function(){
+  const C=DATA.commission, rest=(a,v,n)=>a.concat(Array(n-a.length).fill(v));
+  C.max3_index_815={dims:['sa','age'], note:'อายุ 15 วัน ถึง 50 ปี ทุนตั้งแต่ 300,000 บาทได้อัตราสูงกว่า อายุ 51 ถึง 65 ปีใช้อัตราเดียว',
+    rules:[{ageMin:0,ageMax:50,saMin:150000,saMax:299999.99,years:rest([5,3,2],1,8)},
+           {ageMin:0,ageMax:50,saMin:300000,years:rest([8,4,3],1,8)},
+           {ageMin:51,ageMax:65,saMin:150000,years:rest([5,3,2],1,8)}]};
+  C.saving_sure={dims:['sa','age'], note:'ทุนขั้นต่ำ 100,000 บาท', rules:[{ageMin:0,ageMax:50,saMin:100000,years:rest([10,4,3],1,10)}]};
+  C.premier_income={dims:['age'], note:'10 Pay เบี้ยหลักขั้นต่ำ 200,000 บาทต่อปี ไม่รวม RTU/ATU 0.5% และ Trailer fee 0.125%',
+    rules:[{ageMin:0,ageMax:65,years:rest([12,5,3],1,10)}]};
+  ['smart_select','wealth_max'].forEach(k=>{ C[k].rules[0].years=[23,10,6.5,2,2,1,1,1,1,1]; C[k].note=C[k].note.replace('ปี 5-10 = 1%','ปี 4-5 = 2% ปี 6 เป็นต้นไป 1% ตารางนี้แสดงถึงปี 10'); });
+  C.issara_plus.rules=[{premMin:18000,years:[35,25,10,3,2,2,2,2,2,2,1,1,1,1,1]},{premMax:17999.99,years:[33,25,10,3,2,2,2,2,2,2,1,1,1,1,1]}];
+  C.issara_plus.note='เบี้ยหลัก <18,000 ปีแรก 33% ปี 5-10 = 2% ปี 11 เป็นต้นไป 1% ตารางนี้แสดงถึงปี 15 (Trailer fee ไม่รวม)';
+  C.infinite_wealth_prestige.rules=[{years:[10,4,3,1,1]}];
+  C.elite_income_prestige.rules=[{years:[8.5,4,3,1,1]}];
+  const lo=['1m','5m'], hi=['15m','25m'], hh=(p,a,b,y)=>({plans:p,ageMin:a,ageMax:b,years:rest(y,5,10)});
+  C.health_happy.rules=[hh(lo,0,10,[10,8,5]),hh(hi,0,10,[10,5,5]),hh(lo,11,59,[30,16,10]),hh(hi,11,59,[20,8,5]),hh(lo,60,75,[16,16,10]),hh(hi,60,75,[12,8,5])];
+  C.health_happy.note='แผน 15 และ 25 ล้านใช้อัตราต่างจากแผน 1 และ 5 ล้าน อายุต่ำกว่า 11 ปีใช้อัตรา Health Happy Kids';
 })();
 
 /* ---------- หน้ารายละเอียด 9/99 (v15: แสดงในหน้าต่างของแท็บ "แบบประกัน" แทนแท็บแยก) ---------- */
@@ -1929,7 +1950,7 @@ function renderLi999(){
       '<td class="num">'+r.years.reduce(function(a,b){return a+b;},0)+'%</td></tr>';
   }).join('');
   const comm='<div class="l9card agentonly"><h5>🔐 กลไกคิดคอมมิชชั่น (สำหรับตัวแทน)</h5>'+
-    '<div class="psub" style="margin-bottom:6px">ที่มา: ตารางคอมมิชชั่น AIA ฉบับ 23 กรกฎาคม 2569 · หน้า COMMISSION | SAVING · จำนวนเงินเอาประกันภัยขั้นต่ำ 100,000 บาท<br>'+
+    '<div class="psub" style="margin-bottom:6px">ที่มา: ตารางคอมมิชชั่น AIA ฉบับ 9 ธันวาคม 2569 · หน้า COMMISSION | SAVING · จำนวนเงินเอาประกันภัยขั้นต่ำ 100,000 บาท<br>'+
       '<b>เข้าเงื่อนไข</b> = แนบ Rider ≥ 20% ของเบี้ยฯ ของแบบประกันภัยหลัก <b>หรือ</b> เบี้ยฯ ของสัญญาเพิ่มเติมขั้นต่ำ 18,000 บาท/ปี</div>'+
     '<div class="l9formula">คอมมิชชั่นปีที่ n = เบี้ยประกันภัยรายปี × อัตราปีที่ n · จ่ายรวม 9 ปี (เท่ากับระยะเวลาชำระเบี้ย)</div>'+
     '<div style="overflow-x:auto;margin-top:8px"><table class="bentbl" style="font-size:12px;min-width:660px">'+
