@@ -455,7 +455,7 @@ function parseNote(txt,today){
  return {fields:f,evidence:ev,interests:ints};
 }
 // เลขที่ห้ามเก็บ: บัตรประชาชน เบอร์โทร
-function findPII(txt){ const r=[]; const s=String(txt||''); if(/(?<!\d)\d[\s-]?\d{4}[\s-]?\d{5}[\s-]?\d{2}[\s-]?\d(?!\d)/.test(s)) r.push('เลขบัตรประชาชน'); if(/(?<!\d)0[689]\d[\s-]?\d{3}[\s-]?\d{4}(?!\d)/.test(s)) r.push('เบอร์โทรศัพท์'); if(/(?<![A-Za-z])[TUP]\d{9}(?!\d)/.test(s)) r.push('เลขกรมธรรม์'); return r; }
+function findPII(txt){ const r=[]; const s=String(txt||''); if(/(?:^|\D)\d[\s-]?\d{4}[\s-]?\d{5}[\s-]?\d{2}[\s-]?\d(?!\d)/.test(s)) r.push('เลขบัตรประชาชน'); if(/(?:^|\D)0[689]\d[\s-]?\d{3}[\s-]?\d{4}(?!\d)/.test(s)) r.push('เบอร์โทรศัพท์'); if(/(?:^|[^A-Za-z])[TUP]\d{9}(?!\d)/.test(s)) r.push('เลขกรมธรรม์'); return r; }
 
 const DISCLAIMER='การวิเคราะห์ความต้องการเบื้องต้น ไม่ใช่ข้อเสนอขาย เบี้ยและการรับประกันเป็นไปตามผลพิจารณาของ AIA การจ่ายผลประโยชน์เป็นไปตามเงื่อนไขกรมธรรม์';
 return {O,CATS,ORDER,INTERESTS,QS,SCHOOL,UNI,RIDERS,SITEID,DISCLAIMER,baht,inc,tier,cap,has,autoCats,suggestCats,questions,needs,buildPlan,parseNote,findPII,schoolPart,uniPart,taxRoom,makePricer};

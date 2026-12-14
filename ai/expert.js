@@ -17,7 +17,7 @@ let S={mode:'UW',v:{UW:{},P:{},C:{}},att:[]}; try{ const s=JSON.parse(sGet('aia_
 const save=()=>sSet('aia_expert',JSON.stringify(S));
 let KB=null, res=null, found=0, query='', scope='all', busy=false;
 const GROUP=[['all','ทุกเอกสาร'],['K01|K02','เกณฑ์รับประกันและแบบสอบถาม'],['K03|K15|K11','เบี้ยและแบบหลัก'],['K04','สัญญาสุขภาพ'],['K05|K10','โรคร้ายแรงและ UDR'],['K06','เคลม'],['K08','ประกาศและแคมเปญ'],['K12|K13|K14','โบรชัวร์แบบหลักและยูนิตลิงค์'],['K07','แบบที่ปิดขาย']];
-const pii=()=>{ const t=Object.values(S.v[S.mode]).join(' '); const r=[]; if(/(?<!\d)\d[\s-]?\d{4}[\s-]?\d{5}[\s-]?\d{2}[\s-]?\d(?!\d)/.test(t)) r.push('เลขบัตรประชาชน'); if(/(?<!\d)0[689]\d[\s-]?\d{3}[\s-]?\d{4}(?!\d)/.test(t)) r.push('เบอร์โทรศัพท์'); if(/(?<![A-Za-z])[TUP]\d{9}(?!\d)/.test(t)) r.push('เลขกรมธรรม์'); return r; };
+const pii=()=>{ const t=Object.values(S.v[S.mode]).join(' '); const r=[]; if(/(?:^|\D)\d[\s-]?\d{4}[\s-]?\d{5}[\s-]?\d{2}[\s-]?\d(?!\d)/.test(t)) r.push('เลขบัตรประชาชน'); if(/(?:^|\D)0[689]\d[\s-]?\d{3}[\s-]?\d{4}(?!\d)/.test(t)) r.push('เบอร์โทรศัพท์'); if(/(?:^|[^A-Za-z])[TUP]\d{9}(?!\d)/.test(t)) r.push('เลขกรมธรรม์'); return r; };
 function bmi(){ const t=S.v.UW.who||'', h=t.match(/(?:สูง|ส่วนสูง)\s*(\d{3})/), w=t.match(/(?:หนัก|น้ำหนัก)\s*(\d{2,3})/); return h&&w?(+w[1]/Math.pow(+h[1]/100,2)).toFixed(1):null; }
 function prompt(){
  const m=MODES[S.mode], v=S.v[S.mode]; const miss=m.f.filter(f=>!(v[f[0]]||'').trim());

@@ -1053,7 +1053,7 @@ function switchTab(name){
   const on=document.querySelector('.tab.on'); if(on&&on.scrollIntoView) on.scrollIntoView({block:'nearest',inline:'center'});
 }
 // ---------- แท็บ AI for FA (โหลดไฟล์ใน ai/ ครั้งแรกที่เปิด) ----------
-const AI_VER='1', AI_FILES={cna:['ui','cna-engine','cna'],expert:['ui','expert'],policy:['ui','policy-deck','policy']}, aiLoaded={};
+const AI_VER='2', AI_FILES={cna:['ui','cna-engine','cna'],expert:['ui','expert'],policy:['ui','policy-deck','policy']}, aiLoaded={};
 function loadAiFile(n){ return aiLoaded[n]||(aiLoaded[n]=new Promise((ok,no)=>{ const t=document.createElement('script'); t.src='ai/'+n+'.js?v='+AI_VER; t.onload=ok; t.onerror=()=>{ delete aiLoaded[n]; t.remove(); no(new Error(n)); }; document.head.appendChild(t); })); }
 async function openAi(name){
   setHeaderVar();
