@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AIA Insurance Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{
  --red:#D31145;--red2:#a60d36;--redsoft:#fdeef2;
@@ -31,13 +34,8 @@ body.agent .lockbtn{display:none}
 .modebadge{background:#1f2430;color:#ffd98a;font-size:12px;font-weight:700;padding:6px 12px;border-radius:20px}
 .b-lock{background:rgba(255,255,255,.2);color:#fff;border-radius:20px;padding:6px 12px;font-size:12px}
 .wrap{max-width:1180px;margin:0 auto;padding:18px 18px 70px}
-.tabs{display:flex;gap:6px;margin:6px 0 16px}
-.tab{flex:1;text-align:center;padding:12px;border-radius:12px;background:#eceef2;cursor:pointer;font-weight:700;color:var(--mut);transition:.15s}
-.tab.on{background:var(--red);color:#fff;box-shadow:0 4px 14px rgba(211,17,69,.28)}
 .tab-back{display:none}
 body.agent .tab-back{display:block}
-@media(min-width:861px){.tabs{flex-wrap:wrap}.tab{flex:1 1 auto;padding:12px 10px;font-size:14px;white-space:nowrap}}
-@media(max-width:860px){.tabs{overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding-inline:18px}.tabs::-webkit-scrollbar{display:none}.tab{flex:0 0 auto;white-space:nowrap;padding:11px 14px!important;min-height:44px}}
 .panel{display:none}.panel.on{display:block}
 .ai-load{padding:40px 0;text-align:center;color:var(--mut)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 16px}
@@ -220,7 +218,7 @@ tfoot td{font-weight:800;background:#fbfbfc;border-top:2px solid var(--red)}
  .card:hover{transform:none}
  .qcol-x{display:none}
 }
-@media(max-width:640px){.cust{width:100%}.tab{font-size:12.5px;padding:10px 6px}th,td{padding:7px 6px;font-size:12.5px}}
+@media(max-width:640px){th,td{padding:7px 6px;font-size:12.5px}}
 /* มือถือ: หัวเว็บไม่ค้างบังจอตอนคีย์บอร์ดเปิด, ตัวอักษรในช่องกรอก 16px กัน iOS ซูมเอง, ช่องกรอกในตารางสูงพอให้แตะ */
 @media(max-width:640px){
  header{position:relative}
@@ -321,36 +319,229 @@ body.agent .agentonly{display:block}
 .l9grid .l9card{min-width:0}
 @media(max-width:700px){.modal .l9grid{grid-template-columns:1fr}.modal{padding:16px}}
 .card .btns{flex-wrap:wrap}
+/* ══ ธีมเรียบแบบ GW Credit (16 ธ.ค. 2569): เมนูซ้าย พื้นเทาอ่อน การ์ดขาวขอบบาง ฟอนต์ Inter และ IBM Plex Sans Thai
+   ทับค่าด้านบนเท่านั้น ไม่แตะสูตรและตัวเลข ══ */
+:root{--red:#D31145;--red2:#A60D36;--redsoft:#FDEEF2;--ink:#0F1115;--mut:#5E6675;--line:#E4E7EC;--bg:#F6F7F9;--card:#fff;--gy:#F1F3F6;
+ --sn-w:248px;--ink2:#4A5262;--ink3:#667085;--hov:#F1F3F6}
+body{font-family:"Inter","IBM Plex Sans Thai","Noto Sans Thai","Segoe UI","Leelawadee UI",Tahoma,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased;caret-color:var(--red);accent-color:var(--red)}
+::selection{background:#F6CFD9;color:var(--ink)}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,.chip:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+td,.num,.v,.val{font-variant-numeric:tabular-nums}
+
+/* โครงหน้า: เมนูซ้ายคงที่ เนื้อหาด้านขวา */
+.lay-main{margin-left:var(--sn-w);min-width:0}
+.wrap{max-width:1240px;padding:20px 24px 72px}
+header{background:#fff;color:var(--ink);border-bottom:1px solid var(--line);box-shadow:none;padding:12px 24px}
+.h-top{max-width:1240px;justify-content:flex-start;flex-wrap:nowrap;gap:14px}
+header .brand{display:none}
+.pghead{flex:1;min-width:0}
+.pghead .crumb{font-size:12px;color:var(--ink3);line-height:1.3}
+.pghead h2{margin:0;font-size:19px;font-weight:700;line-height:1.35;letter-spacing:-.01em;display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pghead h2::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);flex:none}
+.hright{flex:none;gap:8px;flex-wrap:nowrap}
+.cust{background:var(--gy);padding:4px 5px 4px 14px;border-radius:999px;gap:7px;flex-wrap:nowrap}
+.cust label{font-size:12.5px;color:var(--mut);opacity:1;font-weight:500}
+.cust .unit{font-size:12.5px;color:var(--mut);margin:0 6px 0 -1px}
+.cust input,.cust select{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:13.5px;font-weight:600}
+.cust input{width:58px}
+.b-lock{background:#fff;color:var(--ink2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600}
+.b-lock:hover{background:var(--gy);color:var(--ink)}
+.lockbtn{opacity:1;width:34px;height:34px;padding:0;display:grid;place-items:center;color:var(--ink3)}
+.lockbtn .ic{width:16px;height:16px}
+.modebadge{background:#FFF4DC;color:#6B4600;font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.modebadge i{width:7px;height:7px;border-radius:50%;background:#D98200}
+
+.snav{position:fixed;left:0;top:0;bottom:0;width:var(--sn-w);background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:50}
+.snav-brand{display:flex;align-items:center;gap:10px;padding:18px 18px 10px}
+.logo{background:var(--red);color:#fff;font-weight:800;padding:6px 9px;border-radius:8px;letter-spacing:.06em;font-size:13px;line-height:1;flex:none}
+.snav-brand b{display:block;font-size:14.5px;line-height:1.25}
+.snav-brand small{display:block;color:var(--ink3);font-size:12px;line-height:1.35;margin-top:2px}
+.snav .tabs{flex:1;overflow-y:auto;padding:0 10px 16px}
+.snav-cap{font-size:12px;font-weight:600;color:var(--ink3);padding:16px 12px 5px}
+.tab{display:flex;align-items:center;gap:10px;padding:8px 12px;margin:1px 0;border-radius:10px;cursor:pointer;color:var(--ink2);font-weight:500;font-size:13.5px;line-height:1.4;user-select:none;transition:background-color .12s,color .12s}
+.tab .ic{color:var(--ink3)}
+.tab .lb{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab:hover{background:var(--hov);color:var(--ink)}
+.tab.on{background:var(--ink);color:#fff;font-weight:600}
+.tab.on .ic{color:#fff}
+.tab-back{display:none}
+body.agent .tab-back{display:flex}
+.agentcap{display:none}
+body.agent .agentcap{display:block}
+.pill,.tab:not(.on) .pill{background:var(--gy);color:var(--ink2);border-radius:999px;font-size:11px;font-weight:600;padding:0 7px;line-height:18px;margin:0;min-width:20px;text-align:center}
+.tab.on .pill{background:rgba(255,255,255,.2);color:#fff}
+
+/* แคตตาล็อก */
+.chips{gap:6px;margin:0 0 16px}
+.chip{background:#fff;border:1px solid var(--line);color:var(--ink2);font-weight:500;font-size:12.5px;padding:6px 13px;border-radius:999px;transition:background-color .12s,color .12s}
+.chip:hover{background:var(--gy);color:var(--ink)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{border-radius:12px;padding:16px 18px;gap:6px;box-shadow:none;transition:border-color .15s}
+.card:hover{transform:none;box-shadow:none;border-color:#C9CED6}
+.badge{font-size:11px;font-weight:600;padding:2px 8px;border-radius:6px}
+.card h3{font-size:15px;font-weight:600;line-height:1.4;margin-top:4px}
+.card .en{font-size:12px;margin-top:-2px}
+.card ul{color:#3B4250;font-size:13px;padding-left:17px}
+.meta{border-top:1px solid var(--line);gap:4px 12px}
+button{border-radius:999px;font-weight:600;transition:background-color .12s,border-color .12s,color .12s}
+.card .btns{gap:6px;margin-top:6px}
+.b-detail{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.b-detail:hover{background:var(--gy)}
+.b-doc{border-radius:999px;border:1px solid var(--line);color:var(--ink);background:#fff;font-weight:600;font-size:13px;padding:9px 13px}
+.b-doc:hover{background:var(--gy)}
+.b-add:hover{background:var(--red2)}
+.b-add.added{background:var(--gy);color:var(--ink2)}
+.b-add.added:hover{background:#E4E7EC}
+.doclink{color:var(--ink);background:#fff;border-color:var(--line);font-weight:600}
+.doclink:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* แผนของคุณและกล่องสรุป */
+.sumcard,.covhead .cc,.covcol,.vizcard,.taxbox,.taxmini,.byyear,.qwrap,.hcbox,.hcdetails,.l9card,.l9ctrl,.bencard{border-radius:12px;box-shadow:none}
+.sumcard .k,.covhead .cc .k,.taxmini .k{font-size:12.5px;color:var(--mut);font-weight:500}
+.sumcard .v,.covhead .cc .v{font-weight:700;letter-spacing:-.01em}
+.covhead .cc{background:#fff}
+.covsum>h4,.vizcard h4,.byyear h4{font-size:15px;font-weight:700}
+.covcol>h5{font-weight:700;border-bottom:1px solid var(--line)}
+.covitem{border-bottom-style:solid}
+th{background:#F9FAFB;color:var(--mut);font-weight:600}
+tfoot td{background:#F9FAFB;border-top:1px solid #C9CED6;font-weight:700}
+.bencard{border-left:1px solid var(--line);padding:14px 16px}
+.bencard h5{font-weight:700}
+.b-rm{background:transparent;color:var(--ink3);padding:6px;border-radius:8px;display:inline-grid;place-items:center}
+.b-rm:hover{background:var(--redsoft);color:var(--red)}
+.b-rm .ic{width:16px;height:16px}
+.b-print{background:var(--ink)}
+.b-print:hover{background:#2A2F38}
+.b-clear{background:#fff;border:1px solid var(--line)}
+.b-clear:hover{background:var(--gy)}
+.b-yr{background:#fff;border:1px solid var(--line)}
+.hint{background:#fff;border:1px solid var(--line);color:var(--mut);border-radius:12px;padding:10px 14px}
+.agentname input{border-radius:999px;padding:8px 14px}
+.annu{background:#fff;border:1px solid var(--line)}
+
+/* ภาษี */
+.taxbox h4{color:var(--ink);font-size:14.5px;font-weight:700}
+.taxhero{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px}
+.taxhero .k{color:var(--mut);opacity:1}
+.taxhero .v{color:var(--red);font-weight:700;letter-spacing:-.01em}
+.taxhero .v small{color:var(--mut);opacity:1}
+.taxsave{background:#F0FAF4;color:#0E5A36;border:1px solid #CFEBDB;border-radius:12px}
+.taxsave .v{font-weight:700}
+.taxmini .v{font-weight:700}
+.tag{font-weight:700}
+.txmore>summary{font-weight:600}
+.taxbar{background:#fff;color:var(--ink);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(15,17,21,.08)}
+.taxbar .k{color:var(--mut);opacity:1}
+.taxbar .v{color:var(--red)}
+.taxbar button{background:var(--ink);color:#fff;border-radius:999px}
+
+/* หน้าต่างรายละเอียด */
+.ov{background:rgba(15,17,21,.45)}
+.modal{border-radius:16px;box-shadow:0 24px 60px rgba(15,17,21,.22)}
+.modal h2{color:var(--ink);font-weight:700}
+.modal h4{border-left:0;padding-left:0;font-weight:700}
+.mclose{background:var(--gy);color:var(--ink);padding:6px 14px}
+.mclose:hover{background:#E4E7EC}
+.l9hero{background:var(--red);border-radius:14px}
+.l9big{font-weight:700}
+
+/* ตรวจสุขภาพ */
+.hcverdict{border-width:1px}
+.hcvicon .ic{width:30px;height:30px}
+.hc-ok .hcvicon{color:#127a3e}.hc-q .hcvicon{color:#2456b8}.hc-med .hcvicon{color:#b45309}.hc-na .hcvicon{color:#5E6675}
+.hcvlabel{font-weight:700}
+.hcdetails>summary{color:var(--ink);font-weight:700}
+.hctbl th{background:#2A2F38}
+.hctbl .hccolon{background:var(--ink)}
+
+.foot{color:var(--ink3);line-height:1.7;margin-top:32px;padding-top:16px;border-top:1px solid var(--line)}
+.foot .lockl{color:var(--ink3)}
+.b-xls{background:#157A3F}.b-xls:hover{background:#0F5E30}
+
+/* จอเล็ก: เมนูกลายเป็นแถบเลื่อนด้านบน ค้างไว้บนจอ */
+@media screen and (max-width:900px){
+ .lay-main{margin-left:0}
+ header{position:relative;padding:10px 16px}
+ header .brand{display:flex;flex:1;min-width:0;gap:10px}
+ header .brand small{display:none}
+ header .brand h1{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ header .brand>div{min-width:0}
+ .pghead{display:none}
+ .snav{position:sticky;top:0;bottom:auto;width:auto;display:block;border-right:0;border-bottom:1px solid var(--line);z-index:35}
+ .snav-brand,.snav-cap{display:none}
+ .snav .tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px 16px}
+ .snav .tabs::-webkit-scrollbar{display:none}
+ .tab{flex:none;padding:7px 13px;border-radius:999px;min-height:38px}
+ .tab .ic{display:none}
+ .wrap{padding:16px 16px 72px}
+ .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 14px;padding:0 16px}
+ .chips::-webkit-scrollbar{display:none}
+ .chip{flex:none;white-space:nowrap}
+ #taxResult{scroll-margin-top:64px}
+}
+@media screen and (max-width:640px){
+ header .brand h1{display:none}
+ .cust{padding:3px 4px;gap:4px}
+ .cust label{display:none}
+ .cust .unit{margin:0 4px}
+ .cust input{width:56px;padding:6px 8px}
+ .cust select{padding:6px 8px}
+ #qtable td:first-child,#qtable th:first-child{min-width:10em}
+ #taxResult{scroll-margin-top:64px}
+}
+@media (prefers-reduced-motion:reduce){.tab,.chip,.card,button{transition:none}}
+@media print{
+ .snav{display:none!important}
+ .lay-main{margin-left:0}
+ header{background:var(--red)!important;color:#fff;border:0;padding:14px 22px}
+ header .brand{display:flex!important}
+ header .brand h1{color:#fff}
+ header .brand small{color:#fff;opacity:1}
+ header .pghead .crumb,header .lockbtn{color:#fff}
+ header .logo{background:#fff;color:var(--red)}
+ .pghead{display:none!important}
+ .wrap{padding:12px 0}
+}
 </style>
 <link rel="stylesheet" href="ai/ai.css?v=1">
 </head>
 <body>
+<div class="lay-main">
 <header>
  <div class="h-top">
   <div class="brand"><span class="logo">AIA</span><div><h1>AIA Insurance Planner</h1><small>วางแผนความคุ้มครองที่ใช่สำหรับคุณ</small></div></div>
+  <div class="pghead"><div class="crumb">AIA Insurance Planner</div><h2 id="pgTitle">แบบประกัน</h2></div>
   <div class="hright">
    <div class="cust">
-    <label>อายุ</label><input id="cAge" type="number" min="0" max="99" value="35">
-    <label>เพศ</label>
-    <select id="cGender"><option value="M">ชาย</option><option value="F">หญิง</option></select>
+    <label for="cAge">อายุ</label><input id="cAge" type="number" min="0" max="99" value="35" aria-label="อายุ"><span class="unit">ปี</span>
+    <label for="cGender">เพศ</label>
+    <select id="cGender" aria-label="เพศ"><option value="M">ชาย</option><option value="F">หญิง</option></select>
    </div>
-   <button class="b-lock lockbtn" onclick="unlockAgent()" title="สำหรับตัวแทน">🔒</button>
-   <div class="modewrap"><span class="modebadge">🔓 โหมดตัวแทน</span><button class="b-lock" onclick="lockAgent()">ปิด → โหมดนำเสนอ</button></div>
+   <button class="b-lock lockbtn" onclick="unlockAgent()" title="สำหรับตัวแทน" aria-label="เข้าโหมดตัวแทน"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2zM8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
+   <div class="modewrap"><span class="modebadge"><i></i>โหมดตัวแทน</span><button class="b-lock" onclick="lockAgent()">กลับโหมดนำเสนอ</button></div>
   </div>
  </div>
 </header>
+<aside class="snav" aria-label="เมนูหลัก">
+ <div class="snav-brand"><span class="logo">AIA</span><div><b>AIA Insurance Planner</b><small>วางแผนความคุ้มครองที่ใช่สำหรับคุณ</small></div></div>
+ <nav class="tabs">
+  <div class="snav-cap">วางแผน</div>
+  <div class="tab on" data-tab="cat" onclick="switchTab('cat')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg><span class="lb">แบบประกัน</span></div>
+  <div class="tab" data-tab="quote" onclick="switchTab('quote')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.5h6v3H9zM7.5 5H5.5v15.5h13V5h-2M9 11.5h6M9 15.5h4"/></svg><span class="lb">แผนของคุณ</span><span id="selCount" class="pill">0</span></div>
+  <div class="tab" data-tab="cna" onclick="switchTab('cna')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6"/></svg><span class="lb">วิเคราะห์ความต้องการ</span></div>
+  <div class="snav-cap">ข้อมูลประกอบ</div>
+  <div class="tab" data-tab="funds" onclick="switchTab('funds')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></svg><span class="lb">กองทุน</span></div>
+  <div class="tab" data-tab="tax" onclick="switchTab('tax')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg><span class="lb">วางแผนภาษี</span></div>
+  <div class="tab" data-tab="health" onclick="switchTab('health')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2.5-5 4 10 2.5-5H21"/></svg><span class="lb">ตรวจสุขภาพ</span></div>
+  <div class="snav-cap agentcap">สำหรับตัวแทน</div>
+  <div class="tab tab-back" data-tab="expert" onclick="switchTab('expert')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4zM8 9h8M8 12.5h5"/></svg><span class="lb">AIA Expert</span></div>
+  <div class="tab tab-back" data-tab="policy" onclick="switchTab('policy')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h9l5 5V21.5H6zM14 2.5v5h6M9 13h7M9 17h7"/></svg><span class="lb">สรุปกรมธรรม์</span></div>
+  <div class="tab tab-back" data-tab="back" onclick="switchTab('back')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2zM8 11V7a4 4 0 0 1 8 0v4"/></svg><span class="lb">หลังบ้าน เบี้ยและคอม</span></div>
+ </nav>
+</aside>
 <div class="wrap">
- <div class="tabs">
-  <div class="tab on" data-tab="cat" onclick="switchTab('cat')">แบบประกัน</div>
-  <div class="tab" data-tab="quote" onclick="switchTab('quote')">แผนของคุณ <span id="selCount" class="pill">0</span></div>
-  <div class="tab" data-tab="cna" onclick="switchTab('cna')">วิเคราะห์ความต้องการ</div>
-  <div class="tab" data-tab="funds" onclick="switchTab('funds')">กองทุน</div>
-  <div class="tab" data-tab="tax" onclick="switchTab('tax')">วางแผนภาษี</div>
-  <div class="tab" data-tab="health" onclick="switchTab('health')">🩺 ตรวจสุขภาพ</div>
-  <div class="tab tab-back" data-tab="expert" onclick="switchTab('expert')">AIA Expert</div>
-  <div class="tab tab-back" data-tab="policy" onclick="switchTab('policy')">สรุปกรมธรรม์</div>
-  <div class="tab tab-back" data-tab="back" onclick="switchTab('back')">🔐 หลังบ้าน (เบี้ย+คอม)</div>
- </div>
 
  <div class="panel on" id="p-cat">
   <div class="chips" id="chips"></div>
@@ -376,7 +567,7 @@ body.agent .agentonly{display:block}
   <div class="toolbar no-print">
    <span class="agentname">ผู้เสนอ: <input id="agentName" placeholder="ชื่อตัวแทน (แสดงตอนพิมพ์)" onchange="saveAgentName()"></span>
    <button class="b-clear" onclick="clearAll()">ล้างแผน</button>
-   <button class="b-print" onclick="window.print()">🖨 พิมพ์ใบสรุปแผน (ลูกค้า)</button>
+   <button class="b-print" onclick="window.print()">พิมพ์ใบสรุปแผน (ลูกค้า)</button>
   </div>
  </div>
 
@@ -491,7 +682,7 @@ body.agent .agentonly{display:block}
  </div>
 
  <div class="panel" id="p-funds">
-  <div class="hint">กองทุนรวมภายใต้กรมธรรม์ <b>ยูนิตลิงค์</b> ของ เอไอเอ (จัดการโดย AIA Investment Management) · NAV/ผลตอบแทนดึงจาก <b>Finnomena</b> · <span id="fundsAsOf"></span><br>กด <b>📄 Fact Sheet</b> / <b>📘 หนังสือชี้ชวน</b> / <b>🔗 AIAIM</b> เพื่อเปิดเอกสารทางการของกองทุนจาก aiaim.co.th<br>ผลการดำเนินงานในอดีตไม่ได้รับรองผลในอนาคต · การลงทุนมีความเสี่ยง โปรดศึกษาก่อนตัดสินใจ</div>
+  <div class="hint">กองทุนรวมภายใต้กรมธรรม์ <b>ยูนิตลิงค์</b> ของเอไอเอ จัดการโดย AIA Investment Management ข้อมูล NAV และผลตอบแทนดึงจาก <b>Finnomena</b> <span id="fundsAsOf"></span><br>กด <b>Fact Sheet</b>, <b>หนังสือชี้ชวน</b> หรือ <b>AIAIM</b> เพื่อเปิดเอกสารทางการของกองทุนจาก aiaim.co.th<br>ผลการดำเนินงานในอดีตไม่ได้รับรองผลในอนาคต การลงทุนมีความเสี่ยง โปรดศึกษาก่อนตัดสินใจ</div>
   <div class="sumrow" id="fundsSummary"></div>
   <div style="display:flex;gap:10px;align-items:center;margin:8px 0;flex-wrap:wrap">
    <label style="font-size:13px">เรียงตาม
@@ -519,8 +710,8 @@ body.agent .agentonly{display:block}
    </div>
    <div id="hcResult"></div>
   </div>
-  <details class="hcdetails"><summary>📊 ตารางเกณฑ์อ้างอิง (ทุกกลุ่มผลิตภัณฑ์)</summary><div id="hcRef"></div></details>
-  <details class="hcdetails"><summary>🔎 ค้นหาเอกสารที่ต้องขอ — รายโรค (74 โรคยอดฮิต)</summary>
+  <details class="hcdetails"><summary>ตารางเกณฑ์อ้างอิง (ทุกกลุ่มผลิตภัณฑ์)</summary><div id="hcRef"></div></details>
+  <details class="hcdetails"><summary>ค้นหาเอกสารที่ต้องขอรายโรค (74 โรคยอดฮิต)</summary>
    <input id="hcDiseaseSearch" placeholder="พิมพ์ชื่อโรค เช่น เบาหวาน, ความดัน, หอบหืด, ไทรอยด์" oninput="hcFilterDisease()">
    <div id="hcDiseaseList"></div>
   </details>
@@ -551,8 +742,9 @@ body.agent .agentonly{display:block}
   </div>
  </div>
 
- <div class="foot">เครื่องมือช่วยวางแผนความคุ้มครอง · เบี้ยประกันอ้างอิงตารางอัตราเบี้ยมาตรฐานจากโบรชัวร์ AIA · ผลประโยชน์เป็นไปตามเงื่อนไขกรมธรรม์ โปรดศึกษารายละเอียดก่อนตัดสินใจ<br>
- <a class="lockl" onclick="unlockAgent()">© AIA Insurance Planner · สำหรับตัวแทน</a></div>
+ <div class="foot">เครื่องมือช่วยวางแผนความคุ้มครอง เบี้ยประกันอ้างอิงตารางอัตราเบี้ยมาตรฐานจากโบรชัวร์ AIA<br>ผลประโยชน์เป็นไปตามเงื่อนไขกรมธรรม์ โปรดศึกษารายละเอียดก่อนตัดสินใจ<br>
+ <a class="lockl" onclick="unlockAgent()">© AIA Insurance Planner สำหรับตัวแทน</a></div>
+</div>
 </div>
 
 <div class="ov" id="ov" onclick="if(event.target===this)closeModal()"><div class="modal" id="modal"></div></div>
@@ -594,7 +786,7 @@ function unlockAgent(){
   if(mode==='agent'){ switchTab('back'); return; }
   // PIN modal ในหน้า (ไม่ใช้ prompt เพื่อให้ใช้ได้ทุก browser/sandbox)
   document.getElementById('modal').innerHTML =
-   `<button class="mclose" onclick="closeModal()">ปิด ✕</button>
+   `<button class="mclose" onclick="closeModal()">ปิด</button>
     <h2>สำหรับตัวแทน</h2><div class="en">ใส่รหัส PIN เพื่อเปิดโหมดหลังบ้าน</div>
     <div style="display:flex;gap:10px;margin-top:16px">
       <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="PIN"
@@ -707,11 +899,11 @@ function renderGrid(){
       <span class="badge ${p.cat}">${CATNAME[p.cat]}</span>
       <h3>${p.th}</h3><div class="en">${p.en}</div>
       <ul>${p.hl.slice(0,3).map(h=>`<li>${h}</li>`).join('')}</ul>
-      <div class="meta"><span>อายุรับ: ${p.entry}</span>${p.minSA?`<span>ทุนขั้นต่ำ: ${fmt(p.minSA)}</span>`:''}<span>${auto?'✅ คำนวณเบี้ยอัตโนมัติ':'✍️ กรอกเบี้ยเอง'}</span></div>
+      <div class="meta"><span>อายุรับ: ${p.entry}</span>${p.minSA?`<span>ทุนขั้นต่ำ: ${fmt(p.minSA)}</span>`:''}<span>${auto?'คำนวณเบี้ยอัตโนมัติ':'กรอกเบี้ยเอง'}</span></div>
       <div class="btns">
-        <button class="b-detail" onclick="showDetail('${p.id}')">${p.id==='lifetime_income_999'?'รายละเอียด + ตารางผลประโยชน์ 💎':'รายละเอียด'}</button>
+        <button class="b-detail" onclick="showDetail('${p.id}')">${p.id==='lifetime_income_999'?'รายละเอียดและตารางผลประโยชน์':'รายละเอียด'}</button>
         ${docLinksHtml(p.id,true)}
-        <button class="b-add ${added?'added':''}" onclick="toggleAdd('${p.id}')">${added?'✓ อยู่ในแผนแล้ว':'+ เพิ่มในแผน'}</button>
+        <button class="b-add ${added?'added':''}" onclick="toggleAdd('${p.id}')">${added?'อยู่ในแผนแล้ว':'+ เพิ่มในแผน'}</button>
       </div></div>`;
   }).join('');
 }
@@ -727,7 +919,7 @@ function showDetail(id){
     return;
   }
   document.getElementById('modal').innerHTML =
-   `<button class="mclose" onclick="closeModal()">ปิด ✕</button>
+   `<button class="mclose" onclick="closeModal()">ปิด</button>
     <h2>${p.th}</h2><div class="en">${p.en}</div>
     <h4>จุดเด่นของแบบประกัน</h4><ul>${p.hl.map(h=>`<li>${h}</li>`).join('')}</ul>
     <h4>เงื่อนไขการรับประกันโดยย่อ</h4>
@@ -737,7 +929,7 @@ function showDetail(id){
       <b>แบบชำระเบี้ย</b><span>${p.terms.map(t=>TERMNAME[t]||t).join(' / ')}</span></div>
     ${docLinksHtml(id)}${docNoteHtml(id)}
     ${BEN[id]?'<h4 style="margin-top:18px">ความคุ้มค่า / ผลประโยชน์ตามปี (ตารางตามอายุ)</h4><div id="valSec"></div>':''}
-    <div class="btns" style="margin-top:16px"><button class="b-add" style="width:100%" onclick="toggleAdd('${id}');closeModal()">${sel[id]?'✓ อยู่ในแผนแล้ว':'+ เพิ่มในแผน'}</button></div>`;
+    <div class="btns" style="margin-top:16px"><button class="b-add" style="width:100%" onclick="toggleAdd('${id}');closeModal()">${sel[id]?'อยู่ในแผนแล้ว':'+ เพิ่มในแผน'}</button></div>`;
   document.getElementById('modal').classList.toggle('wide', !!BEN[id]);
   document.getElementById('ov').classList.add('on');
   if(BEN[id]) renderValSec(id);
@@ -843,7 +1035,7 @@ function renderQuote(){
       <td>${termCellHtml(id,it,p)}</td>
       <td>${saCell}</td>
       <td>${premCell}</td>
-      <td class="qcol-x"><button class="b-rm" title="ลบ" onclick="removeItem('${id}')">✕</button></td>
+      <td class="qcol-x"><button class="b-rm" title="ลบ" aria-label="ลบ" onclick="removeItem('${id}')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></td>
     </tr>`;
   }).join(''));
   foot.innerHTML = `<tr><td>รวม ${ids.length} แบบ</td><td></td><td></td><td class="num">${fmt(tP)}</td><td class="qcol-x"></td></tr>`;
@@ -905,17 +1097,17 @@ function renderCovSum(items){
                     if(r.c.kind==='ci'||r.c.kind==='ci_life') ciSum+=r.c.sa;
                     if(r.c.kind==='ci_life') hasCiLife=true; });
   const cards=[];
-  if(lifeSum>0) cards.push(`<div class="cc"><div class="k">🛡️ ทุนประกันชีวิตรวม</div><div class="v">${fmt(lifeSum)} <small>บาท</small></div></div>`);
-  if(ciSum>0) cards.push(`<div class="cc"><div class="k">❤️ ความคุ้มครองโรคร้ายแรงรวม</div><div class="v">${fmt(ciSum)} <small>บาท</small></div></div>`);
+  if(lifeSum>0) cards.push(`<div class="cc"><div class="k">ทุนประกันชีวิตรวม</div><div class="v">${fmt(lifeSum)} <small>บาท</small></div></div>`);
+  if(ciSum>0) cards.push(`<div class="cc"><div class="k">ความคุ้มครองโรคร้ายแรงรวม</div><div class="v">${fmt(ciSum)} <small>บาท</small></div></div>`);
   const health=rows.filter(r=>r.c.kind==='health');
-  if(health.length) cards.push(`<div class="cc"><div class="k">🏥 สัญญาค่ารักษา/สุขภาพ</div><div class="v">${health.length} <small>สัญญา</small></div></div>`);
+  if(health.length) cards.push(`<div class="cc"><div class="k">สัญญาค่ารักษา/สุขภาพ</div><div class="v">${health.length} <small>สัญญา</small></div></div>`);
   const mkItem=r=>`<div class="covitem"><div class="r1"><span class="nm">${r.p.th}</span><span class="cv">${r.c.cover}</span></div><div class="bn">${r.p.hl[0]}</div></div>`;
   const mains=rows.filter(r=>r.c.isMain), riders=rows.filter(r=>!r.c.isMain);
   el.innerHTML=`<h4>สรุปความคุ้มครองในแผน</h4>
     <div class="covhead">${cards.join('')}</div>
     <div class="covcols">
-      <div class="covcol"><h5>📜 สัญญาหลัก (${mains.length})</h5>${mains.length?mains.map(mkItem).join(''):'<div class="empty">— ไม่มีสัญญาหลักในแผน —</div>'}</div>
-      <div class="covcol"><h5>➕ สัญญาเพิ่มเติม (${riders.length})</h5>${riders.length?riders.map(mkItem).join(''):'<div class="empty">— ไม่มีสัญญาเพิ่มเติมในแผน —</div>'}</div>
+      <div class="covcol"><h5>สัญญาหลัก (${mains.length})</h5>${mains.length?mains.map(mkItem).join(''):'<div class="empty">— ไม่มีสัญญาหลักในแผน —</div>'}</div>
+      <div class="covcol"><h5>สัญญาเพิ่มเติม (${riders.length})</h5>${riders.length?riders.map(mkItem).join(''):'<div class="empty">— ไม่มีสัญญาเพิ่มเติมในแผน —</div>'}</div>
     </div>
     ${hasCiLife?'<div class="covnote">* แบบโรคร้ายแรงชนิดคุ้มครองทุนชีวิต (เช่น CI SuperCare / CI ProCare) นับรวมทั้งความคุ้มครองชีวิตและโรคร้ายแรง</div>':''}`;
 }
@@ -1009,7 +1201,7 @@ function renderBack(){
       <td class="num">${y? y[0]+'%':'–'}${y?`<br><button class="b-yr" onclick="toggleYears('${id}')">${expanded[id]?'▲ ซ่อนรายปี':'▼ ดูรายปี'}</button>`:''}</td>
       <td class="num">${f==null?'–':fmt(f)}</td>
       <td class="num">${tot==null?'–':fmt(tot)}</td>
-      <td><button class="b-rm" onclick="removeItem('${id}')">✕</button></td>
+      <td><button class="b-rm" title="ลบ" aria-label="ลบ" onclick="removeItem('${id}')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></td>
     </tr>`;
     if(expanded[id] && y && pr!=null){
       const chips = y.map((pct,i)=>`<span class="yrchip">ปี ${i+1}: <b>${pct}%</b> = ${fmt(pr*pct/100)}</span>`).join('');
@@ -1033,7 +1225,7 @@ function renderByYear(ids){
   }
   const maxV = Math.max(...perYear.map(r=>r.v));
   el.innerHTML = `<div class="byyear">
-    <h4>💰 คอมมิชชั่นรวมรายปีของแผนนี้</h4>
+    <h4>คอมมิชชั่นรวมรายปีของแผนนี้</h4>
     <div class="sub">สมมติฐาน: เบี้ยเท่าปีแรกทุกปี ลูกค้าชำระต่อเนื่อง และคิดตามจำนวนปีที่ตารางคอมมิชชั่นระบุ</div>
     <table><thead><tr><th>ปีกรมธรรม์ที่</th><th style="text-align:left">คอมมิชชั่น (บาท)</th><th>สะสม (บาท)</th></tr></thead>
     <tbody>${perYear.map(r=>`<tr><td class="num">${r.yr}</td>
@@ -1045,13 +1237,14 @@ function renderByYear(ids){
 // ---------- tabs ----------
 function switchTab(name){
   if((name==='back'||name==='expert'||name==='policy') && mode!=='agent'){ pendingTab=name; unlockAgent(); return; }
-  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on', x.dataset.tab===name));
+  document.querySelectorAll('.tab').forEach(x=>{ const o=x.dataset.tab===name; x.classList.toggle('on',o); if(o) x.setAttribute('aria-current','page'); else x.removeAttribute('aria-current'); });
   document.querySelectorAll('.panel').forEach(x=>x.classList.remove('on'));
   document.getElementById('p-'+name).classList.add('on');
   if(name==='funds') renderFunds();
   if(name==='health') renderHealth();
   if(AI_FILES[name]) openAi(name);
-  const on=document.querySelector('.tab.on'); if(on&&on.scrollIntoView) on.scrollIntoView({block:'nearest',inline:'center'});
+  if(scrollY>0) scrollTo(0,0);
+  const on=document.querySelector('.tab.on'); if(on){ const t=document.getElementById('pgTitle'), lb=on.querySelector('.lb'); if(t&&lb) t.textContent=lb.textContent; if(on.scrollIntoView) on.scrollIntoView({block:'nearest',inline:'center'}); }
 }
 // ---------- แท็บ AI for FA (โหลดไฟล์ใน ai/ ครั้งแรกที่เปิด) ----------
 const AI_VER='2', AI_FILES={cna:['ui','cna-engine','cna'],expert:['ui','expert'],policy:['ui','policy-deck','policy']}, aiLoaded={};
@@ -1061,7 +1254,7 @@ async function openAi(name){
   try{ for(const n of AI_FILES[name]) await loadAiFile(n); document.getElementById(name+'Root').classList.remove('ai-load'); if(name==='cna'&&window.renderCna) renderCna(); }
   catch(e){ document.getElementById(name+'Root').innerHTML='<div class="ai-empty"><b>โหลดแท็บนี้ไม่สำเร็จ</b><p>ตรวจอินเทอร์เน็ต แล้วกดลองใหม่</p><button type="button" class="ai-btn pri" onclick="openAi(\''+name+'\')">ลองใหม่</button></div>'; }
 }
-function setHeaderVar(){ const h=document.querySelector('header'); document.documentElement.style.setProperty('--hdh',(getComputedStyle(h).position==='sticky'?h.offsetHeight:0)+'px'); }
+function setHeaderVar(){ const st=e=>e&&getComputedStyle(e).position==='sticky'?e.offsetHeight:0; document.documentElement.style.setProperty('--hdh',(st(document.querySelector('header'))+st(document.querySelector('.snav')))+'px'); }
 addEventListener('resize',setHeaderVar);
 // แท็บกดด้วยคีย์บอร์ดได้
 document.querySelectorAll('.tabs .tab').forEach(t=>{ t.tabIndex=0; t.setAttribute('role','button'); t.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); t.click(); } }); });
@@ -1226,7 +1419,7 @@ function renderTax(){
     <div class="taxhero"><div class="k">ภาษีที่ต้องชำระ (ปีภาษี 2569)</div>
       <div class="v">${fmt(R.tax)} <small>บาท/ปี</small></div>
       <div class="k" style="margin-top:4px">เงินได้สุทธิ ${fmt(R.net)} บาท, อัตราภาษีเฉลี่ย ${eff.toFixed(2)}%, ขั้นภาษีส่วนเพิ่ม ${marg.toFixed(0)}%${R.useMin?', เสียตามวิธี 0.5%':''}</div></div>
-    ${save>0?`<div class="taxsave" style="margin-top:12px"><div>💡 เบี้ยประกัน (ชีวิต+สุขภาพ+บำนาญ) ในฟอร์มนี้ช่วยประหยัดภาษี</div><div class="v">${fmt(save)} บาท/ปี</div><div style="font-size:12px;opacity:.9">เทียบกับกรณีไม่มีประกันทั้ง 3 หมวด (ภาษี ${fmt(R0.tax)} บาท)</div></div>`:''}
+    ${save>0?`<div class="taxsave" style="margin-top:12px"><div>เบี้ยประกัน (ชีวิต+สุขภาพ+บำนาญ) ในฟอร์มนี้ช่วยประหยัดภาษี</div><div class="v">${fmt(save)} บาท/ปี</div><div style="font-size:12px;opacity:.9">เทียบกับกรณีไม่มีประกันทั้ง 3 หมวด (ภาษี ${fmt(R0.tax)} บาท)</div></div>`:''}
     <div class="taxbox" style="margin-top:12px"><h4>เงินได้แยกประเภทและค่าใช้จ่าย</h4>
       <div style="overflow-x:auto"><table class="taxtbl inctbl"><thead><tr><th>ประเภทเงินได้</th><th>เงินได้</th><th>หักค่าใช้จ่าย</th><th>คงเหลือ</th></tr></thead>
       <tbody>${incRows}</tbody>
@@ -1550,7 +1743,7 @@ function renderFunds(){
   const asOfEl=document.getElementById('fundsAsOf'), sumEl=document.getElementById('fundsSummary');
   const F=(typeof FUNDS!=='undefined'&&FUNDS&&FUNDS.items)?FUNDS.items:[];
   if(!F.length){ box.innerHTML='<div class="qempty">ยังไม่มีข้อมูลกองทุน — รัน <code>node update_funds.js</code> เพื่อดึงข้อมูลจาก Finnomena</div>'; if(asOfEl)asOfEl.textContent=''; if(sumEl)sumEl.innerHTML=''; return; }
-  if(asOfEl) asOfEl.textContent='ข้อมูล ณ '+(FUNDS.asOf||'-')+' · ที่มา '+(FUNDS.source||'Finnomena');
+  if(asOfEl) asOfEl.textContent='(ข้อมูล ณ '+(FUNDS.asOf||'-')+')';
   const items=F.slice();
   const key=(document.getElementById('fundSort')||{}).value||'ret1y';
   if(key==='code') items.sort((a,b)=>String(a.code).localeCompare(String(b.code)));
@@ -1645,9 +1838,9 @@ const PLINK = {"20pay_life":{"br":"https://www.aia.co.th/content/dam/th-wise/ima
   Object.assign(COVKIND,{max3_index_815:'life',saving_sure:'life',premier_income:'life'});
   TAXCAT_LIFE.push('max3_index_815','saving_sure');
   Object.assign(PLINK,{
-    max3_index_815:{br:B+'imosmart/product-brochure/saving/iMo_AIA_Max.pdf',more:[{href:'https://www.aia.co.th/th/help-support/policy-services/yield/max3index8P15indexlinked',label:'\u{1F4C8} ระดับดัชนีอ้างอิง'}]},
+    max3_index_815:{br:B+'imosmart/product-brochure/saving/iMo_AIA_Max.pdf',more:[{href:'https://www.aia.co.th/th/help-support/policy-services/yield/max3index8P15indexlinked',label:'ระดับดัชนีอ้างอิง'}]},
     saving_sure:{br:B+'imosmart/product-brochure/saving/TH_AIA%20Saving%20Sure_Brochure.pdf'},
-    premier_income:{br:B+'imosmart/product-brochure/unit-linked/TH_AIA%20Premier%20Income%20(UnitLinked)_Brochure.pdf',more:[{href:B+'Placemat-Global-Funds-Income.pdf',label:'\u{1F310} ผู้จัดการกองทุนระดับโลก'}]}
+    premier_income:{br:B+'imosmart/product-brochure/unit-linked/TH_AIA%20Premier%20Income%20(UnitLinked)_Brochure.pdf',more:[{href:B+'Placemat-Global-Funds-Income.pdf',label:'ผู้จัดการกองทุนระดับโลก'}]}
   });
 })();
 
@@ -1655,17 +1848,17 @@ function docLinksHtml(id, compact){
   const L = PLINK[id];
   if(!L || !L.br) return '';
   const a = (href,label,cls)=>'<a class="'+cls+'" href="'+href+'" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">'+label+'</a>';
-  if(compact) return a(L.br,'\u{1F4C4} โบรชัวร์','b-doc');
+  if(compact) return a(L.br,'โบรชัวร์','b-doc');
   return '<div class="doclinks">'
-    + a(L.br, L.br2 ? '\u{1F4C4} โบรชัวร์ 10/99' : '\u{1F4C4} โบรชัวร์ (PDF)','doclink')
-    + (L.br2 ? a(L.br2,'\u{1F4C4} '+L.br2label,'doclink') : '')
-    + (L.ex  ? a(L.ex, '\u{1F4CA} ตัวอย่างผลประโยชน์','doclink') : '')
+    + a(L.br, L.br2 ? 'โบรชัวร์ 10/99' : 'โบรชัวร์ (PDF)','doclink')
+    + (L.br2 ? a(L.br2,''+L.br2label,'doclink') : '')
+    + (L.ex  ? a(L.ex, 'ตัวอย่างผลประโยชน์','doclink') : '')
     + (L.more||[]).map(m=>a(m.href,m.label,'doclink')).join('')
     + '</div>';
 }
 function docNoteHtml(id){
   const L = PLINK[id];
-  return (L && !L.br && L.note) ? '<div class="psub" style="margin-top:6px">\u{1F4C4} '+L.note+'</div>' : '';
+  return (L && !L.br && L.note) ? '<div class="psub" style="margin-top:6px">'+L.note+'</div>' : '';
 }
 
 /* ---------- (2) ลิงก์กองทุน AIAIM ---------- */
@@ -1675,7 +1868,7 @@ function fundDocsHtml(code){
   const L = FUNDLINK[code];
   if(!L) return '<span class="psub">–</span>';
   const a=(h,t)=>h?'<a class="doclink sm" href="'+h+'" target="_blank" rel="noopener noreferrer">'+t+'</a>':'';
-  return '<div class="doclinks sm">'+a(L.fact,'\u{1F4C4} Fact Sheet')+a(L.pros,'\u{1F4D8} หนังสือชี้ชวน')+a(L.page,'\u{1F517} AIAIM')+'</div>';
+  return '<div class="doclinks sm">'+a(L.fact,'Fact Sheet')+a(L.pros,'หนังสือชี้ชวน')+a(L.page,'AIAIM')+'</div>';
 }
 function fundRiskHtml(code){
   const L=FUNDLINK[code];
@@ -1780,7 +1973,7 @@ function li999DetailHtml(){
   const rate=LI999.refRate;
   const prem=sa*rate/1000;
   return '<div class="l9hero">'+
-     '<button class="mclose l9close" onclick="closeModal()">ปิด ✕</button>'+
+     '<button class="mclose l9close" onclick="closeModal()">ปิด</button>'+
      '<h2>'+p.th+'</h2>'+
      '<div class="en">'+p.en+' · ประกันสะสมทรัพย์แบบมีส่วนร่วมในเงินปันผล</div>'+
      '<div class="l9facts"><span>ชำระเบี้ยฯ 9 ปี</span><span>คุ้มครองถึงอายุ 99 ปี</span><span>อายุรับ 15 วัน – 65 ปี</span>'+
@@ -1806,7 +1999,7 @@ function li999DetailHtml(){
    '</div>'+
    '<div id="l9Body"></div>'+
    '<div class="hint">ตัวเลขในส่วนนี้คำนวณจาก<b>กลไกผลประโยชน์ที่ระบุในโบรชัวร์</b> (เงินจ่ายคืน 1%/2%/3% · ครบกำหนด 900% · ผลประโยชน์เสียชีวิตแบบขั้นบันได) เฉพาะ<b>ส่วนการันตี</b> — เงินปันผลรายงวดและ Terminal Dividend เป็นแบบ<b>ไม่รับรองการจ่าย</b> จึงไม่นำมารวม · ผลประโยชน์จริงเป็นไปตามที่ระบุในกรมธรรม์และใบเสนอขายของ เอไอเอ</div>'+
-   '<div class="btns" style="margin-top:16px"><button class="b-add" style="width:100%" onclick="li999AddFromDetail()">'+(it?'✓ อยู่ในแผนแล้ว (กดเพื่อนำออก)':'+ เพิ่มในแผน')+'</button></div>';
+   '<div class="btns" style="margin-top:16px"><button class="b-add" style="width:100%" onclick="li999AddFromDetail()">'+(it?'อยู่ในแผนแล้ว (กดเพื่อนำออก)':'+ เพิ่มในแผน')+'</button></div>';
 }
 /* เพิ่มลงแผนพร้อมพาทุน/เบี้ยที่กรอกในหน้านี้ไปด้วย */
 function li999AddFromDetail(){
@@ -1892,34 +2085,34 @@ function renderLi999(){
 
   const end98=98-s.age;
   const mech='<div class="l9grid">'+
-    '<div class="l9card"><h5>💸 เงินจ่ายคืนรายงวด (การันตี)</h5>'+
+    '<div class="l9card"><h5>เงินจ่ายคืนรายงวด (การันตี)</h5>'+
       '<div style="overflow-x:auto"><table class="bentbl" style="font-size:12.5px"><tr><th style="text-align:left">สิ้นปีกรมธรรม์ที่</th><th>% ของทุนประกัน</th><th>จำนวนเงินต่องวด</th></tr>'+
       '<tr><td style="text-align:left">2 – 10</td><td class="num">1%</td><td class="num">'+fmt(s.sa*0.01)+'</td></tr>'+
       '<tr><td style="text-align:left">11 – 20</td><td class="num">2%</td><td class="num">'+fmt(s.sa*0.02)+'</td></tr>'+
       '<tr><td style="text-align:left">21 – '+end98+' <span class="psub">(ถึงอายุ 98 ปี)</span></td><td class="num">3%</td><td class="num">'+fmt(s.sa*0.03)+'</td></tr></table></div>'+
       '<div class="psub" style="margin-top:6px">รวมเงินคืนรายงวดตลอดสัญญา = <b>'+(cbTotal/s.sa*100).toFixed(0)+'%</b> ของทุนประกัน = '+fmt(cbTotal)+' บาท</div></div>'+
-    '<div class="l9card"><h5>🎁 เงินครบกำหนดสัญญา</h5>'+
+    '<div class="l9card"><h5>เงินครบกำหนดสัญญา</h5>'+
       '<div class="l9big">900%</div>'+
       '<div class="psub">ของจำนวนเงินเอาประกันภัย จ่าย ณ อายุ 99 ปี หากผู้เอาประกันภัยมีชีวิตอยู่จนครบกำหนดสัญญา<br>= <b>'+fmt(matAmt)+' บาท</b></div></div>'+
-    '<div class="l9card"><h5>🛡️ ผลประโยชน์กรณีเสียชีวิต</h5>'+
+    '<div class="l9card"><h5>ผลประโยชน์กรณีเสียชีวิต</h5>'+
       '<div class="psub" style="margin-bottom:6px">บริษัทจ่าย <b>จำนวนที่มากกว่า</b> ระหว่าง</div>'+
       '<ol class="l9ol"><li>% ของทุนประกันตามปีกรมธรรม์ — ปีที่ 1 = 100% เพิ่มปีละ 100% จนถึง <b>900% ตั้งแต่ปีที่ 9</b></li>'+
       '<li>เงินค่าเวนคืนกรมธรรม์</li>'+
       '<li>101% ของเบี้ยประกันภัยหลักที่ชำระมาแล้ว หักเงินจ่ายคืนรายงวดที่จ่ายไปแล้ว</li></ol></div>'+
-    '<div class="l9card"><h5>📈 เงินปันผล (ไม่รับรองการจ่าย)</h5>'+
+    '<div class="l9card"><h5>เงินปันผล (ไม่รับรองการจ่าย)</h5>'+
       '<ul class="l9ul"><li><b>เงินปันผลรายงวด</b> — สิ้นปีกรมธรรม์ที่ 2 จนถึงสิ้นปีกรมธรรม์ถัดจากวันที่ผู้เอาประกันภัยมีอายุครบ 98 ปี</li>'+
       '<li><b>Terminal Dividend</b> — เมื่อครบกำหนดสัญญา / เวนคืน / เสียชีวิต ตั้งแต่ปีกรมธรรม์ที่ 10 เป็นต้นไป</li>'+
       '<li>พอร์ตลงทุนของกลุ่มผลิตภัณฑ์: ตราสารหนี้ <b>70%</b> · สินทรัพย์เชิงรุก <b>30%</b></li>'+
       '<li>กรณีใช้เงินสำเร็จ (RPU) หรือแปลงเป็นการประกันภัยแบบขยายเวลา (ETI) จะไม่ได้รับเงินปันผล</li></ul></div>'+
   '</div>';
 
-  const prem='<div class="l9card"><h5>🧮 กลไกคิดเบี้ยประกันภัย</h5>'+
+  const prem='<div class="l9card"><h5>กลไกคิดเบี้ยประกันภัย</h5>'+
     '<div class="l9formula">เบี้ยรายปี = อัตราเบี้ยต่อทุน 1,000 บาท × (จำนวนเงินเอาประกันภัย ÷ 1,000)</div>'+
     '<div class="l9formula">= '+s.rate.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' × ('+fmt(s.sa)+' ÷ 1,000) = <b>'+fmt(s.prem)+' บาท/ปี</b> · ชำระ 9 ปี = <b>'+fmt(s.prem*9)+' บาท</b></div>'+
     '<div class="warn" style="margin-top:8px">⚠️ โบรชัวร์ 9/99 <b>ไม่มีตารางอัตราเบี้ยเต็มตามอายุ/เพศ</b> — ค่าตั้งต้น '+LI999.refRate.toFixed(2)+' มาจาก'+LI999.refRateNote+'<br>'+
     'สำหรับอายุ/เพศอื่น โปรดใส่อัตราจากใบเสนอขาย/ระบบของ AIA แทน — เครื่องมือนี้ไม่ประมาณอัตราเบี้ยเอง</div></div>';
 
-  const tbl='<div class="l9card"><h5>📋 ตารางผลประโยชน์รายปี (เฉพาะส่วนการันตี — ไม่รวมเงินปันผล)</h5>'+
+  const tbl='<div class="l9card"><h5>ตารางผลประโยชน์รายปี (เฉพาะส่วนการันตี — ไม่รวมเงินปันผล)</h5>'+
     '<div style="max-height:380px;overflow:auto;border:1px solid var(--line);border-radius:10px">'+
     '<table class="bentbl" style="font-size:12.5px">'+
     '<tr><th>ปีที่</th><th>อายุ</th><th>เบี้ยรายปี</th><th>เบี้ยสะสม</th><th>เงินคืนปีนี้</th><th>เงินคืนสะสม</th><th>ผลประโยชน์เสียชีวิต</th></tr>'+
@@ -1934,7 +2127,7 @@ function renderLi999(){
     '</table></div>'+
     '<div class="psub" style="margin-top:6px">🎯 = จุดคุ้มทุน (เงินคืนสะสม ≥ เบี้ยสะสม)'+(sch.breakeven?' — ปีกรมธรรม์ที่ '+sch.breakeven+' (อายุ '+sch.rows[sch.breakeven-1].a+' ปี)':' — ไม่ถึงจุดคุ้มทุนก่อนครบสัญญา')+' · 🎁 = ครบกำหนดสัญญา</div></div>';
 
-  const bro='<div class="l9card"><h5>📘 ตัวอย่างอ้างอิงจากโบรชัวร์ AIA (SU0215472-06/2026)</h5>'+
+  const bro='<div class="l9card"><h5>ตัวอย่างอ้างอิงจากโบรชัวร์ AIA (SU0215472-06/2026)</h5>'+
     '<div class="psub" style="margin-bottom:6px">เพศหญิง อายุ 35 ปี · เบี้ยฯ 100,000 บาท/ปี · จำนวนเงินเอาประกันภัย 119,190 บาท · เบี้ยรวมทั้งโครงการ 900,000 บาท · สมมติฐานผลตอบแทนการลงทุน '+ex.illusReturn+'% ต่อปี</div>'+
     '<ul class="l9ul">'+ex.callouts.map(function(c){return '<li>'+c+'</li>';}).join('')+'</ul>'+
     '<div class="psub">ตัวเลขข้างต้น<b>รวมเงินปันผลซึ่งไม่รับรองการจ่าย</b> — ตารางในเครื่องมือนี้แสดงเฉพาะส่วนการันตีเท่านั้น</div></div>';
@@ -1949,7 +2142,7 @@ function renderLi999(){
       r.years.map(function(v){return '<td class="num">'+v+'%</td>';}).join('')+
       '<td class="num">'+r.years.reduce(function(a,b){return a+b;},0)+'%</td></tr>';
   }).join('');
-  const comm='<div class="l9card agentonly"><h5>🔐 กลไกคิดคอมมิชชั่น (สำหรับตัวแทน)</h5>'+
+  const comm='<div class="l9card agentonly"><h5>กลไกคิดคอมมิชชั่น (สำหรับตัวแทน)</h5>'+
     '<div class="psub" style="margin-bottom:6px">ที่มา: ตารางคอมมิชชั่น AIA ฉบับ 9 ธันวาคม 2569 · หน้า COMMISSION | SAVING · จำนวนเงินเอาประกันภัยขั้นต่ำ 100,000 บาท<br>'+
       '<b>เข้าเงื่อนไข</b> = แนบ Rider ≥ 20% ของเบี้ยฯ ของแบบประกันภัยหลัก <b>หรือ</b> เบี้ยฯ ของสัญญาเพิ่มเติมขั้นต่ำ 18,000 บาท/ปี</div>'+
     '<div class="l9formula">คอมมิชชั่นปีที่ n = เบี้ยประกันภัยรายปี × อัตราปีที่ n · จ่ายรวม 9 ปี (เท่ากับระยะเวลาชำระเบี้ย)</div>'+
@@ -1964,7 +2157,7 @@ function renderLi999(){
     (yrs?'<div class="yrchips" style="margin-top:8px">'+yrs.map(function(pct,i){return '<span class="yrchip">ปี '+(i+1)+': <b>'+pct+'%</b> = '+fmt(s.prem*pct/100)+'</span>';}).join('')+'</div>'
         :'<div class="warn" style="margin-top:8px">อายุนี้อยู่นอกช่วงรับประกัน (15 วัน – 65 ปี)</div>')+'</div>';
 
-  const links=L.br?'<div class="l9card"><h5>🔗 เอกสารประกอบ</h5>'+docLinksHtml('lifetime_income_999')+'</div>':'';
+  const links=L.br?'<div class="l9card"><h5>เอกสารประกอบ</h5>'+docLinksHtml('lifetime_income_999')+'</div>':'';
   box.innerHTML = sum + mech + prem + tbl + bro + comm + links;
 }
 
@@ -2085,7 +2278,7 @@ function hcCompute(){
   const r=hcCell(regime,age,sa,attach,pid), v=hcVerdict(r.cell);
   const pname=(byId[pid]&&byId[pid].th)||pid;
   let card='<div class="hcverdict hc-'+v.kind+'">'+
-    '<div class="hcvhead"><span class="hcvicon">'+({ok:'✅',q:'📝',med:'🩺',na:'⛔'}[v.kind])+'</span>'+
+    '<div class="hcvhead"><span class="hcvicon">'+({ok:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M8 12.5l2.7 2.7L16.2 9.6"/></svg>',q:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.6.3-1 .8-1 1.5v.6M12 16.8v.1"/></svg>',med:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3.5h5v6h6v5h-6v6h-5v-6h-6v-5h6z"/></svg>',na:'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M5.7 5.7l12.6 12.6"/></svg>'}[v.kind])+'</span>'+
     '<div><div class="hcvlabel">'+v.label+'</div><div class="hcvsub">'+v.sub+'</div></div></div>'+
     '<div class="hcvmeta">'+pname+' · '+HC.regName[regime]+' · อายุ '+age+' ปี · วงเงิน '+fmt(sa)+' บาท</div>';
   if(v.kind==='med'){ card+='<div class="hcvdecode"><div class="hcvdt">รายการที่ต้องตรวจ:</div><ul>'+hcDecode(r.cell)+'</ul></div>'; }
