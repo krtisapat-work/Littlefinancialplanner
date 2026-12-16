@@ -1,6 +1,6 @@
 {
  "asOf": "2026-12-15",
- "fetchedAt": "2026-12-15T20:03:58.331Z",
+ "fetchedAt": "2026-12-16T12:07:41.180Z",
  "source": "Finnomena",
  "count": 25,
  "items": [
@@ -114,7 +114,7 @@
    "ret5y": -2.25135,
    "sharpe1y": -0.407,
    "maxdd1y": -3.919,
-   "rank1y": 95,
+   "rank1y": 75,
    "aum": 384062827.77,
    "url": "https://www.finnomena.com/fund/AIA-GCA"
   },
@@ -190,7 +190,7 @@
    "ret5y": null,
    "sharpe1y": null,
    "maxdd1y": null,
-   "rank1y": 75,
+   "rank1y": 50,
    "aum": 717676206.35,
    "url": "https://www.finnomena.com/fund/AIA-GMSH"
   },
@@ -247,7 +247,7 @@
    "ret5y": null,
    "sharpe1y": 0.839,
    "maxdd1y": -3.362,
-   "rank1y": 50,
+   "rank1y": 25,
    "aum": 526696295.48,
    "url": "https://www.finnomena.com/fund/AIA-ICA"
   },
@@ -418,7 +418,7 @@
    "ret5y": 1.81913,
    "sharpe1y": 1.216,
    "maxdd1y": -6.991,
-   "rank1y": 75,
+   "rank1y": 50,
    "aum": 11407434136.26,
    "url": "https://www.finnomena.com/fund/AIA-TEQ"
   },
