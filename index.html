@@ -367,6 +367,8 @@ header .brand{display:none}
 .tab.on .ic{color:#fff}
 .tab-back{display:none}
 body.agent .tab-back{display:flex}
+.tab-link{text-decoration:none}
+.tab-link .ext{width:14px;height:14px}
 .agentcap{display:none}
 body.agent .agentcap{display:block}
 .pill,.tab:not(.on) .pill{background:var(--gy);color:var(--ink2);border-radius:999px;font-size:11px;font-weight:600;padding:0 7px;line-height:18px;margin:0;min-width:20px;text-align:center}
@@ -475,6 +477,7 @@ tfoot td{background:#F9FAFB;border-top:1px solid #C9CED6;font-weight:700}
  .snav .tabs::-webkit-scrollbar{display:none}
  .tab{flex:none;padding:7px 13px;border-radius:999px;min-height:38px}
  .tab .ic{display:none}
+ .tab-link .ext{display:block}
  .wrap{padding:16px 16px 72px}
  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 14px;padding:0 16px}
  .chips::-webkit-scrollbar{display:none}
@@ -535,6 +538,7 @@ tfoot td{background:#F9FAFB;border-top:1px solid #C9CED6;font-weight:700}
   <div class="tab" data-tab="funds" onclick="switchTab('funds')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></svg><span class="lb">กองทุน</span></div>
   <div class="tab" data-tab="tax" onclick="switchTab('tax')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg><span class="lb">วางแผนภาษี</span></div>
   <div class="tab" data-tab="health" onclick="switchTab('health')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2.5-5 4 10 2.5-5H21"/></svg><span class="lb">ตรวจสุขภาพ</span></div>
+  <a class="tab tab-link" href="https://www.aia.co.th/th/health-wellness/aia-smart-network" target="_blank" rel="noopener noreferrer" aria-label="AIA Smart Network (เปิดแท็บใหม่)" title="เปิดหน้า AIA Smart Network บนเว็บ AIA ในแท็บใหม่"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-4.5L20 8v13M2.5 21h19M12 8.5v5M9.5 11h5M10 21v-3.5h4V21"/></svg><span class="lb">AIA Smart Network</span><svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9.5 8H16v6.5"/></svg></a>
   <div class="snav-cap agentcap">สำหรับตัวแทน</div>
   <div class="tab tab-back" data-tab="expert" onclick="switchTab('expert')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4zM8 9h8M8 12.5h5"/></svg><span class="lb">AIA Expert</span></div>
   <div class="tab tab-back" data-tab="policy" onclick="switchTab('policy')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h9l5 5V21.5H6zM14 2.5v5h6M9 13h7M9 17h7"/></svg><span class="lb">สรุปกรมธรรม์</span></div>
@@ -1257,7 +1261,7 @@ async function openAi(name){
 function setHeaderVar(){ const st=e=>e&&getComputedStyle(e).position==='sticky'?e.offsetHeight:0; document.documentElement.style.setProperty('--hdh',(st(document.querySelector('header'))+st(document.querySelector('.snav')))+'px'); }
 addEventListener('resize',setHeaderVar);
 // แท็บกดด้วยคีย์บอร์ดได้
-document.querySelectorAll('.tabs .tab').forEach(t=>{ t.tabIndex=0; t.setAttribute('role','button'); t.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); t.click(); } }); });
+document.querySelectorAll('.tabs .tab:not(a)').forEach(t=>{ t.tabIndex=0; t.setAttribute('role','button'); t.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); t.click(); } }); });
 document.getElementById('cAge').addEventListener('input',()=>{renderQuote();renderBack();});
 document.getElementById('cGender').addEventListener('change',()=>{renderQuote();renderBack();});
 function saveAgentName(){ lSet('aia_agent_name', document.getElementById('agentName').value); renderQuote(); }
