@@ -1,25 +1,25 @@
 {
- "updated": "2026-12-22T16:48:10.265Z",
+ "updated": "2026-12-22T16:54:07.353Z",
  "sources": [
   {
    "id": "aia",
    "name": "AIA ข่าวประชาสัมพันธ์",
    "home": "https://www.aia.co.th/th/about-aia/media-centre/press-releases",
-   "ok": true,
+   "ok": false,
    "last": "2026-12-22T16:48:10.265Z"
   },
   {
    "id": "card",
    "name": "AIA โปรบัตรเครดิต",
    "home": "https://www.aia.co.th/th/events-promotions/creditcards",
-   "ok": true,
+   "ok": false,
    "last": "2026-12-22T16:48:10.265Z"
   },
   {
    "id": "camp",
    "name": "AIA โปรโมชัน",
    "home": "https://www.aia.co.th/th/events-promotions/promotions-rewards",
-   "ok": true,
+   "ok": false,
    "last": "2026-12-22T16:48:10.265Z"
   },
   {
@@ -27,27 +27,27 @@
    "name": "ประชาชาติธุรกิจ",
    "home": "https://www.prachachat.net/finance",
    "ok": true,
-   "last": "2026-12-22T16:48:10.265Z"
+   "last": "2026-12-22T16:54:07.353Z"
   },
   {
    "id": "mt",
    "name": "มติชน",
    "home": "https://www.matichon.co.th/economy",
    "ok": true,
-   "last": "2026-12-22T16:48:10.265Z"
+   "last": "2026-12-22T16:54:07.353Z"
   },
   {
    "id": "kh",
    "name": "ข่าวหุ้น",
    "home": "https://www.kaohoon.com",
    "ok": true,
-   "last": "2026-12-22T16:48:10.265Z"
+   "last": "2026-12-22T16:54:07.353Z"
   },
   {
    "id": "mh",
    "name": "มิติหุ้น",
    "home": "https://www.mitihoon.com",
-   "ok": true,
+   "ok": false,
    "last": "2026-12-22T16:48:10.265Z"
   },
   {
@@ -55,14 +55,14 @@
    "name": "อินโฟเควสท์",
    "home": "https://www.infoquest.co.th",
    "ok": true,
-   "last": "2026-12-22T16:48:10.265Z"
+   "last": "2026-12-22T16:54:07.353Z"
   },
   {
    "id": "bi",
    "name": "The Bangkok Insight",
    "home": "https://www.thebangkokinsight.com",
    "ok": true,
-   "last": "2026-12-22T16:48:10.265Z"
+   "last": "2026-12-22T16:54:07.353Z"
   }
  ],
  "news": [
