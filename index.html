@@ -577,6 +577,31 @@ tfoot td{background:#F9FAFB;border-top:1px solid #C9CED6;font-weight:700}
 #irrSay{white-space:pre-line}
 @media(max-width:640px){.irrchk label{min-height:42px}.irrmode{display:flex}.irrmode button{flex:1;padding:10px 8px}.irrcmp .irrtbl :is(th,td):first-child{min-width:142px;max-width:142px}.irrcmp input{font-size:16px;width:124px}.irrcmphd select{font-size:16px}}
 @media(max-width:640px){.irrout .taxbox{padding:14px 12px}.irrtbl :is(td,th){padding:7px 5px;font-size:12px}.irrtbl tbody th{font-size:12px}.irrflow .irrtbl td:first-child{white-space:normal;min-width:4.6em}}
+
+/* ข่าวและโปร */
+.nwtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px}.nwtop p{margin:0 0 14px;font-size:13px;color:var(--mut)}.nwtop b{color:#A3380B}
+.nwsum{margin:0 0 14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.nwgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,330px);gap:14px;align-items:start}
+.nwside{display:flex;flex-direction:column;gap:14px;min-width:0}
+.nwbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;margin-bottom:12px}.nwbar .chips{margin:0;padding:0;flex-wrap:wrap;overflow:visible}
+.nwbar .chip{font-family:inherit;min-height:36px}
+.nwbar input{flex:0 1 230px;min-width:0;border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:inherit;font-size:14px;background:#fff;color:var(--ink)}
+.nwbar input:focus,.nwtblw:focus-visible,.nwsrc summary:focus-visible{outline:2px solid var(--red);outline-offset:1px}.nwbar input::placeholder{color:var(--mut)}
+#newsRoot h5{margin:18px 0 2px;font-size:13px;font-weight:700;color:var(--ink2)}#nwItems h5:first-child{margin-top:4px}
+#newsRoot ul{list-style:none;margin:0;padding:0}
+.nwlist li,.nwlinks li{padding:10px 0;border-bottom:1px solid var(--line);line-height:1.6}.nwlist li:last-child,.nwlinks li:last-child{border-bottom:0}
+#newsRoot a{color:var(--ink);text-decoration:none;overflow-wrap:anywhere}#newsRoot a:hover{color:var(--red);text-decoration:underline;text-underline-offset:3px}#newsRoot a:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:3px}
+.nwlist a{font-size:14.5px;font-weight:500}.nwlinks a{font-size:13.5px}
+.nwlist small,.nwlinks small,.nwtbl small{display:block;font-size:12.5px;color:var(--mut)}
+.nwlist li>p,.nwlinks li>p,.nwtbl td>p{margin:4px 0;font-size:13.5px;line-height:1.65;color:var(--ink2,#475467);max-width:72ch;font-weight:400}#newsRoot .nwref a{font-size:12.5px!important;font-weight:400!important;text-decoration:underline;overflow-wrap:anywhere;color:inherit}
+.nwnew{display:inline-block;margin-left:7px;padding:0 7px;border-radius:999px;background:var(--redsoft);color:var(--red2);font-size:11.5px;font-weight:600;line-height:1.7}
+.nwhint{margin:10px 0 0;font-size:12.5px;color:var(--mut);max-width:70ch}.nwmsg{padding:18px 0;color:var(--mut)}
+.nwtblw{max-height:min(74vh,760px)}.nwtbl :is(td,th){text-align:left!important;vertical-align:top;padding:10px}.nwtbl td:nth-child(3),.nwtbl td:nth-child(4),.nwtbl th{white-space:nowrap}
+.nwtbl td:first-child{font-weight:600;white-space:normal;width:150px}.nwtbl .nwsoon{color:#A3380B;font-weight:600}
+.nwsrc{margin-top:14px;font-size:13px;color:var(--mut)}.nwsrc summary{cursor:pointer;padding:8px 0;width:fit-content}.nwsrc li{padding:3px 0}.nwsrc p{max-width:70ch}
+@media(max-width:1080px){.nwgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.nwsum{gap:8px}.nwsum .sumcard{padding:12px 10px}.nwsum .sumcard .v{font-size:20px}.nwbar input{flex:1 1 100%;font-size:16px}.nwbar .chip{min-height:40px}
+ .nwtblw{max-height:none}.nwtbl thead{display:none}.nwtbl,.nwtbl tbody{display:block}.nwtbl tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:2px 10px;padding:12px;border-bottom:1px solid var(--line)}.nwtbl tr:last-child{border-bottom:0}.nwtbl td{padding:0!important;border:0!important}.nwtbl td:first-child{width:auto}.nwtbl td:nth-child(2){grid-row:2;grid-column:1/-1}.nwtbl td:nth-child(3)::before{content:'ถึง '}.nwtop .irrmode{flex:1 1 100%}.nwtop .irrmode button{white-space:nowrap}}
 </style>
 <link rel="stylesheet" href="ai/ai.css?v=1">
 </head>
@@ -605,6 +630,7 @@ tfoot td{background:#F9FAFB;border-top:1px solid #C9CED6;font-weight:700}
   <div class="tab" data-tab="quote" onclick="switchTab('quote')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3.5h6v3H9zM7.5 5H5.5v15.5h13V5h-2M9 11.5h6M9 15.5h4"/></svg><span class="lb">แผนของคุณ</span><span id="selCount" class="pill">0</span></div>
   <div class="tab" data-tab="cna" onclick="switchTab('cna')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6"/></svg><span class="lb">วิเคราะห์ความต้องการ</span></div>
   <div class="snav-cap">ข้อมูลประกอบ</div>
+  <div class="tab" data-tab="news" onclick="switchTab('news')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2h-1M7.5 9h6M7.5 12.5h6M7.5 16h4"/></svg><span class="lb">ข่าวและโปร</span></div>
   <div class="tab" data-tab="funds" onclick="switchTab('funds')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></svg><span class="lb">กองทุน</span></div>
   <div class="tab" data-tab="tax" onclick="switchTab('tax')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg><span class="lb">วางแผนภาษี</span></div>
   <div class="tab" data-tab="irr" onclick="switchTab('irr')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7.5 5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5M16.5 14a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5"/></svg><span class="lb">คำนวณ IRR</span></div>
@@ -756,6 +782,7 @@ tfoot td{background:#F9FAFB;border-top:1px solid #C9CED6;font-weight:700}
   </div>
  </div>
 
+ <div class="panel" id="p-news"><div id="newsRoot"></div></div>
  <div class="panel" id="p-irr"><div id="irrRoot"></div></div>
 
  <div class="panel" id="p-funds">
@@ -1318,6 +1345,7 @@ function switchTab(name){
   document.querySelectorAll('.panel').forEach(x=>x.classList.remove('on'));
   document.getElementById('p-'+name).classList.add('on');
   if(name==='funds') renderFunds();
+  if(name==='news'){ newsInit(); setHeaderVar(); }
   if(name==='irr'){ irrInit(); setHeaderVar(); }
   if(name==='health') renderHealth();
   if(AI_FILES[name]) openAi(name);
@@ -2459,5 +2487,6 @@ document.getElementById('agentName').value = lGet('aia_agent_name')||'';
 renderChips(); renderGrid(); renderQuote(); applyMode(); loadTax(); renderTax(); renderFunds(); renderHealth();
 </script>
 <script src="irr.js?v=3"></script>
+<script src="news.js?v=2"></script>
 </body>
 </html>

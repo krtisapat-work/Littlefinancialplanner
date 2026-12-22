@@ -1,0 +1,569 @@
+{
+ "updated": "2026-12-22T16:48:10.265Z",
+ "sources": [
+  {
+   "id": "aia",
+   "name": "AIA ข่าวประชาสัมพันธ์",
+   "home": "https://www.aia.co.th/th/about-aia/media-centre/press-releases",
+   "ok": true,
+   "last": "2026-12-22T16:48:10.265Z"
+  },
+  {
+   "id": "card",
+   "name": "AIA โปรบัตรเครดิต",
+   "home": "https://www.aia.co.th/th/events-promotions/creditcards",
+   "ok": true,
+   "last": "2026-12-22T16:48:10.265Z"
+  },
+  {
+   "id": "camp",
+   "name": "AIA โปรโมชัน",
+   "home": "https://www.aia.co.th/th/events-promotions/promotions-rewards",
+   "ok": true,
+   "last": "2026-12-22T16:48:10.265Z"
+  },
+  {
+   "id": "pcc",
+   "name": "ประชาชาติธุรกิจ",
+   "home": "https://www.prachachat.net/finance",
+   "ok": true,
+   "last": "2026-12-22T16:48:10.265Z"
+  },
+  {
+   "id": "mt",
+   "name": "มติชน",
+   "home": "https://www.matichon.co.th/economy",
+   "ok": true,
+   "last": "2026-12-22T16:48:10.265Z"
+  },
+  {
+   "id": "kh",
+   "name": "ข่าวหุ้น",
+   "home": "https://www.kaohoon.com",
+   "ok": true,
+   "last": "2026-12-22T16:48:10.265Z"
+  },
+  {
+   "id": "mh",
+   "name": "มิติหุ้น",
+   "home": "https://www.mitihoon.com",
+   "ok": true,
+   "last": "2026-12-22T16:48:10.265Z"
+  },
+  {
+   "id": "iq",
+   "name": "อินโฟเควสท์",
+   "home": "https://www.infoquest.co.th",
+   "ok": true,
+   "last": "2026-12-22T16:48:10.265Z"
+  },
+  {
+   "id": "bi",
+   "name": "The Bangkok Insight",
+   "home": "https://www.thebangkokinsight.com",
+   "ok": true,
+   "last": "2026-12-22T16:48:10.265Z"
+  }
+ ],
+ "news": [
+  {
+   "src": "kh",
+   "cat": "ins",
+   "title": "“ฟอลคอนประกันภัย” ปี 69 เบี้ยรับโต 30% ปักธงรุกตลาดรายย่อยทั่วไทย",
+   "date": "2026-12-22",
+   "url": "https://www.kaohoon.com/finance/890891",
+   "seen": null
+  },
+  {
+   "src": "bi",
+   "cat": "ins",
+   "title": "เมืองไทยประกันชีวิต ผนึก โมนี่อินชัวร์ โบรคเกอร์ ‘เลือก-ซื้อ-จ่าย-รับ’ กรมธรรม์ จบที่ ShopeePay",
+   "date": "2026-12-22",
+   "url": "https://www.thebangkokinsight.com/news/stock-finance/finance/1734114/",
+   "seen": null
+  },
+  {
+   "src": "pcc",
+   "cat": "oic",
+   "title": "คปภ. เปิดนโยบายปี 70 ดันประกันสุขภาพ-ภัยพิบัติ ทบทวนเกณฑ์ถือหุ้นต่างชาติ",
+   "date": "2026-12-21",
+   "url": "https://www.prachachat.net/finance/news-2113548",
+   "seen": null
+  },
+  {
+   "src": "iq",
+   "cat": "oic",
+   "title": "ประกันชีวิตยุคดิจิทัล!!! ส.ประกันชีวิตไทย ขานรับเกณฑ์เสนอขายใหม่ คปภ. ชู e-Policy ควบคู่ e-Payment เริ่ม 1 ม.ค. 70",
+   "date": "2026-12-21",
+   "url": "https://www.infoquest.co.th/2026/696062",
+   "seen": null
+  },
+  {
+   "src": "kh",
+   "cat": "oic",
+   "title": "“คปภ.” วางแนวปฏิบัติ TILAC 8 ด้าน ยกระดับผู้ประเมินวินาศภัย",
+   "date": "2026-12-15",
+   "url": "https://www.kaohoon.com/finance/889271",
+   "seen": null
+  },
+  {
+   "src": "mh",
+   "cat": "oic",
+   "title": "คปภ. จัดทำ “TILAC” แนวปฏิบัติที่ดีสำหรับผู้ประเมินวินาศภัย ยกระดับมาตรฐานการประเมินความเสียหายและการให้บริการ สร้างความเชื่อมั่นระบบประกันภัยไทย",
+   "date": "2026-12-15",
+   "url": "https://www.mitihoon.com/2026/12/15/704814/",
+   "seen": null
+  },
+  {
+   "src": "kh",
+   "cat": "oic",
+   "title": "คปภ.เปิดแข่ง “บอร์ดเกมการเงิน” ระดับประเทศ 64 คน ตั้งเป้าผลิต 500 ชุด ขยายสู่โรงเรียน",
+   "date": "2026-12-14",
+   "url": "https://www.kaohoon.com/finance/888884",
+   "seen": null
+  },
+  {
+   "src": "kh",
+   "cat": "ins",
+   "title": "“ชับบ์ ไลฟ์” เปิดตัวทีมใหม่ ขยายช่องทางขายผ่านตัวแทนประกันชีวิต",
+   "date": "2026-12-14",
+   "url": "https://www.kaohoon.com/finance/888819",
+   "seen": null
+  },
+  {
+   "src": "mh",
+   "cat": "oic",
+   "title": "คปภ. เปิดสนามแข่งขันบอร์ดเกมระดับประเทศ MASTER PROTECT & WEALTH BOARD GAME TOURNAMENT 2026",
+   "date": "2026-12-14",
+   "url": "https://www.mitihoon.com/2026/12/14/704342/",
+   "seen": null
+  },
+  {
+   "src": "pcc",
+   "cat": "oic",
+   "title": "คปภ. ดันประกันหลักสิบรับปีใหม่ คุ้มครองอุบัติเหตุ-ไฟไหม้-โจรกรรม",
+   "date": "2026-12-09",
+   "url": "https://www.prachachat.net/finance/news-2109067",
+   "seen": null
+  },
+  {
+   "src": "pcc",
+   "cat": "oic",
+   "title": "คปภ. วางหมากประกันภัยไทย ดันเบี้ยแตะล้านล้าน มุ่งนำอาเซียน",
+   "date": "2026-12-08",
+   "url": "https://www.prachachat.net/finance/news-2108708",
+   "seen": null
+  },
+  {
+   "src": "pcc",
+   "cat": "oic",
+   "title": "คปภ. คลอดแนวทางเคลียร์หนี้กองทุนประกันวินาศภัย 4.8 หมื่นล้าน ช่วยเจ้าหนี้กว่า 6 แสนราย",
+   "date": "2026-12-08",
+   "url": "https://www.prachachat.net/finance/news-2108455",
+   "seen": null
+  },
+  {
+   "src": "pcc",
+   "cat": "oic",
+   "title": "คปภ. จัดระเบียบขายประกันภัย ดัน e-Payment สกัดสวมสิทธิ ดีเดย์ 1 ม.ค. 70",
+   "date": "2026-12-08",
+   "url": "https://www.prachachat.net/finance/news-2108038",
+   "seen": null
+  },
+  {
+   "src": "kh",
+   "cat": "oic",
+   "title": "“ลวรณ” แนะ คปภ. เร่งยกระดับประกันภัยไทย ดึงความเชื่อมั่นนักลงทุนอาเซียน",
+   "date": "2026-12-08",
+   "url": "https://www.kaohoon.com/news/local/887754",
+   "seen": null
+  },
+  {
+   "src": "kh",
+   "cat": "oic",
+   "title": "คปภ. ลุยดัน e-Payment ยกระดับเกณฑ์ขายประกัน บังคับใช้ 1 ม.ค.นี้",
+   "date": "2026-12-08",
+   "url": "https://www.kaohoon.com/finance/887569",
+   "seen": null
+  },
+  {
+   "src": "mh",
+   "cat": "ins",
+   "title": "ปลัดคลัง แนะประกันภัยไทย ดึง AI ยกระดับธุรกิจ",
+   "date": "2026-12-08",
+   "url": "https://www.mitihoon.com/2026/12/08/703127/",
+   "seen": null
+  },
+  {
+   "src": "mh",
+   "cat": "oic",
+   "title": "คปภ. ผนึกพลังอุตสาหกรรมประกันภัย เติมเต็มการศึกษา สร้างโอกาส สร้างอนาคต ปิดท้ายโครงการ “ครูประกันภัยจิตอาสา” ปี 2569 โรงเรียนบ้านหนองแดน สาขาบ้านโละโคะ จังหวัดกำแพงเพชร",
+   "date": "2026-12-04",
+   "url": "https://www.mitihoon.com/2026/12/04/702538/",
+   "seen": null
+  },
+  {
+   "src": "mh",
+   "cat": "oic",
+   "title": "คปภ. ต่อยอดเครือข่ายนักสื่อสารด้านประกันภัย จัดอบรมหลักสูตร “นปภ.” รุ่นที่ 2",
+   "date": "2026-12-02",
+   "url": "https://www.mitihoon.com/2026/12/02/701976/",
+   "seen": null
+  },
+  {
+   "src": "mh",
+   "cat": "oic",
+   "title": "คปภ. เสริมศักยภาพตำรวจเชียงใหม่ “CMIS – One Police”",
+   "date": "2026-12-02",
+   "url": "https://www.mitihoon.com/2026/12/02/701918/",
+   "seen": null
+  },
+  {
+   "src": "pcc",
+   "cat": "oic",
+   "title": "คปภ. เปิดเกมรุกปี 2570 เร่งจ่ายเคลม-คุมความเสี่ยง AI ยกระดับประกันภัยไทย",
+   "date": "2026-11-30",
+   "url": "https://www.prachachat.net/finance/news-2104510",
+   "seen": null
+  },
+  {
+   "src": "mh",
+   "cat": "oic",
+   "title": "TLI ร่วมสร้างพื้นที่แห่งการเรียนรู้ ในโครงการ “สำนักงาน คปภ. รวมพลังภาคประกันภัย รวมใจเพื่อการศึกษา”",
+   "date": "2026-11-24",
+   "url": "https://www.mitihoon.com/2026/11/24/699196/",
+   "seen": null
+  },
+  {
+   "src": "aia",
+   "cat": "aia",
+   "title": "แถลงการณ์ชี้แจงกรณีการเข้าถึงข้อมูลลูกค้าบางส่วน โดยไม่ได้รับอนุญาต",
+   "date": "2026-11-20",
+   "url": "https://www.aia.co.th/th/about-aia/media-centre/press-releases/data-security-incident",
+   "seen": null
+  },
+  {
+   "src": "pcc",
+   "cat": "oic",
+   "title": "คปภ.เร่งดูแลผู้ประสบภัยไฟไหม้ภูเก็ตประสานงานบริษัทประกันภัยดูแลสิทธิ-เยียวยา",
+   "date": "2026-11-18",
+   "url": "https://www.prachachat.net/finance/news-2098676",
+   "seen": null
+  },
+  {
+   "src": "kh",
+   "cat": "ins",
+   "title": "FWD แจงระบบถูกแฮก ยันกรมธรรม์ไม่กระทบ เตือนมิจฉาชีพสวมรอยล้วงรหัส OTP",
+   "date": "2026-11-18",
+   "url": "https://www.kaohoon.com/finance/882200",
+   "seen": null
+  },
+  {
+   "src": "pcc",
+   "cat": "ins",
+   "title": "จากข่าวบุ๋ม ปนัดดา สู่คำถามประกันชีวิต 10 ล้าน ถ้าเงินมีปัญหา จะได้เงินคืนเท่าไร?",
+   "date": "2026-11-16",
+   "url": "https://www.prachachat.net/finance/news-2096999",
+   "seen": null
+  },
+  {
+   "src": "mh",
+   "cat": "ins",
+   "title": "ธนชาตประกันภัย คัดสิทธิพิเศษเอาใจลูกค้า ครบทั้งรถ-บ้าน-สุขภาพ",
+   "date": "2026-11-12",
+   "url": "https://www.mitihoon.com/2026/11/12/695377/",
+   "seen": null
+  },
+  {
+   "src": "kh",
+   "cat": "ins",
+   "title": "SUSCO ผนึก “กรุงไทยพานิชประกันภัย” ขยายบริการใหม่ เสริมแกร่งธุรกิจไลฟ์สไตล์",
+   "date": "2026-11-11",
+   "url": "https://www.kaohoon.com/pr/879906",
+   "seen": null
+  },
+  {
+   "src": "mh",
+   "cat": "oic",
+   "title": "คปภ. ผนึก ภาคประกันภัย ลุย Open Insurance ยกระดับบริการประชาชน",
+   "date": "2026-11-09",
+   "url": "https://www.mitihoon.com/2026/11/09/693955/",
+   "seen": null
+  },
+  {
+   "src": "mh",
+   "cat": "oic",
+   "title": "คปภ. ผนึกภาคประกันภัย เปิดใช้งาน Open Insurance อย่างเป็นทางการ เชื่อมโยงข้อมูลประกันภัยไทย",
+   "date": "2026-11-09",
+   "url": "https://www.mitihoon.com/2026/11/09/693938/",
+   "seen": null
+  },
+  {
+   "src": "aia",
+   "cat": "aia",
+   "title": "เอไอเอ เปิดตัวพรีเซนเตอร์ใหม่ “โอม - ปัณฑพล ประสารราชกิจ” ตัวแทนผู้บริหารยุคใหม่ร่วมถ่ายทอดแนวคิดการวางแผนชีวิตและการเงินระยะยาว ผ่านแบบประกัน “เอไอเอ ไลฟ์ไทม์ อินคัม 9/99 (มีเงินปันผล)",
+   "date": "2026-09-01",
+   "url": "https://www.aia.co.th/th/about-aia/media-centre/press-releases/aia-pr-news-1sep26",
+   "seen": null
+  },
+  {
+   "src": "aia",
+   "cat": "aia",
+   "title": "เอไอเอ ประเทศไทย สร้างประวัติศาสตร์บนเวทีโลก คว้าอันดับ 1 รางวัล The Highest Membership Longevity Overall Award ในงาน 2026 MDRT Global Conference",
+   "date": "2026-08-31",
+   "url": "https://www.aia.co.th/th/about-aia/media-centre/press-releases/aia-pr-news-31aug26",
+   "seen": null
+  },
+  {
+   "src": "aia",
+   "cat": "aia",
+   "title": "เอไอเอ เปิดตัว “AIA Health CI Hero” เจอโรคร้าย เหมาจ่ายค่ารักษา พร้อมปลดล็อคเหมาจ่ายค่ารักษาทุกโรคหลังเจอโรคร้ายแรง ด้วยเบี้ยประกันที่เข้าถึงได้",
+   "date": "2026-08-26",
+   "url": "https://www.aia.co.th/th/about-aia/media-centre/press-releases/aia-pr-news-26aug26",
+   "seen": null
+  },
+  {
+   "src": "aia",
+   "cat": "aia",
+   "title": "กลุ่มบริษัทเอไอเอ รายงานผลการดำเนินงานที่แข็งแกร่งในครึ่งแรกของปี 2569 โดยตัวชี้วัดทางการเงินสำคัญเพิ่มขึ้นในระดับเลขสองหลักคาดการณ์ผลกำไรเติบโตเกินเป้าหมาย",
+   "date": "2026-08-20",
+   "url": "https://www.aia.co.th/th/about-aia/media-centre/press-releases/aia-pr-news-20aug26",
+   "seen": null
+  },
+  {
+   "src": "aia",
+   "cat": "aia",
+   "title": "เอไอเอ ประเทศไทย เป็นเจ้าภาพพระพิธีธรรมสวดพระอภิธรรมพระบรมศพ สมเด็จพระนางเจ้าสิริกิติ์ พระบรมราชินีนาถ พระบรมราชชนนีพันปีหลวง",
+   "date": "2026-08-07",
+   "url": "https://www.aia.co.th/th/about-aia/media-centre/press-releases/aia-pr-news-7aug26",
+   "seen": null
+  },
+  {
+   "src": "aia",
+   "cat": "aia",
+   "title": "เอไอเอ ไวทัลลิตี้ ฉลองครบ 10 ปี จัดปาร์ตี้สุขภาพกลางใจเมือง “10th Anniversary AIA Vitality in the City” ชวนทุกคนมาสนุกกับทุกเทรนด์ Fit พร้อมกิจกรรมสุด Fun กับ หมาก ปริญ และ ฮาย อาภาพร",
+   "date": "2026-07-30",
+   "url": "https://www.aia.co.th/th/about-aia/media-centre/press-releases/aia-pr-news-30jul26",
+   "seen": null
+  },
+  {
+   "src": "aia",
+   "cat": "aia",
+   "title": "กลุ่มบริษัทเอไอเอ ครองแชมป์บริษัทที่มีสมาชิก MDRT มากที่สุดในโลก ต่อเนื่องปีที่ 12 ขณะที่ เอไอเอ ประเทศไทย คว้าอันดับ 1 ของประเทศ และอันดับ 2 ของโลก ด้วยสมาชิก 3,498 MDRT พร้อมสร้างผลงานโดดเด่นบนเวทีระดับโลก",
+   "date": "2026-07-22",
+   "url": "https://www.aia.co.th/th/about-aia/media-centre/press-releases/aia-pr-news-22jul26",
+   "seen": null
+  },
+  {
+   "src": "aia",
+   "cat": "aia",
+   "title": "เอไอเอ ร่วมงานวันประกันชีวิตแห่งชาติ ครั้งที่ 25 ชวนคนไทยดูแลสุขภาพและวางแผนอนาคตอย่างมั่นใจด้วยแบบประกันที่ตอบโจทย์ทุกความต้องการ",
+   "date": "2026-07-18",
+   "url": "https://www.aia.co.th/th/about-aia/media-centre/press-releases/aia-pr-news-18jul26",
+   "seen": null
+  },
+  {
+   "src": "aia",
+   "cat": "aia",
+   "title": "เอไอเอ ประเทศไทย คว้ารางวัล “Marketeer No.1 Brand Thailand 2026” ติดต่อกันเป็นปีที่ 15",
+   "date": "2026-07-17",
+   "url": "https://www.aia.co.th/th/about-aia/media-centre/press-releases/aia-pr-news-17jul26",
+   "seen": null
+  },
+  {
+   "src": "aia",
+   "cat": "aia",
+   "title": "เอไอเอ ประเทศไทย ได้รับรับรางวัลผู้ทำคุณประโยชน์ให้แก่สำนักงานคณะกรรมการการศึกษาขั้นพื้นฐาน ประจำปี 2569",
+   "date": "2026-07-14",
+   "url": "https://www.aia.co.th/th/about-aia/media-centre/press-releases/aia-pr-news-14jul26",
+   "seen": null
+  },
+  {
+   "src": "aia",
+   "cat": "aia",
+   "title": "เอไอเอ จัดงาน AIA Agency Leaders Seminar 2026 รวมพลังผู้บริหารหน่วยกว่า 3,000 คน ภายใต้แนวคิด “Stronger, Faster, Higher / Lead Your Future” เหนือทุกขีดจำกัด สู่บทบาทผู้นำแห่งอนาคต",
+   "date": "2026-07-10",
+   "url": "https://www.aia.co.th/th/about-aia/media-centre/press-releases/aia-pr-news-10jul26",
+   "seen": null
+  },
+  {
+   "src": "aia",
+   "cat": "aia",
+   "title": "เอไอเอ ประเทศไทย คว้ารางวัลระดับนานาชาติ “Asia Responsible Enterprise Awards 2026” จากโครงการเพื่อสังคม AIA Sharing A Life 13 หรือวันทำดีร่วมกันของชาวเอไอเอ ต่อเนื่องเป็นปีที่ 2",
+   "date": "2026-07-02",
+   "url": "https://www.aia.co.th/th/about-aia/media-centre/press-releases/aia-pr-news-2jul26",
+   "seen": null
+  },
+  {
+   "src": "aia",
+   "cat": "aia",
+   "title": "เอไอเอ เปิดตัว “เอไอเอ ไลฟ์ไทม์ อินคัม 9/99 (มีเงินปันผล)” เติมเต็มความคุ้มครอง พร้อมโอกาสรับผลตอบแทนต่อเนื่อง หนุนความมั่นคงระยะยาวให้กับคนไทย",
+   "date": "2026-06-30",
+   "url": "https://www.aia.co.th/th/about-aia/media-centre/press-releases/aia-pr-news-30jun26",
+   "seen": null
+  },
+  {
+   "src": "aia",
+   "cat": "aia",
+   "title": "เอไอเอ ประเทศไทย รักษาแชมป์อันดับ 1 รางวัลตัวแทนคุณภาพดีเด่นแห่งชาติ ครั้งที่ 43 (43rd TNQA) ติดต่อกันเป็นปีที่ 19",
+   "date": "2026-06-26",
+   "url": "https://www.aia.co.th/th/about-aia/media-centre/press-releases/aia-pr-news-26jun26",
+   "seen": null
+  },
+  {
+   "src": "aia",
+   "cat": "aia",
+   "title": "AIA Hospital Awards 2027",
+   "date": null,
+   "url": "https://www.aia.co.th/th/about-aia/media-centre/press-releases/hospital-awards-2027",
+   "seen": null
+  }
+ ],
+ "cards": [
+  {
+   "bank": "กรุงศรี คอนซูมเมอร์",
+   "title": "บัตรเครดิต เอไอเอ วีซ่า รับเครดิตเงินคืนรวมสูงสุด 26,000 บาท",
+   "end": "2026-12-31",
+   "url": "https://www.aia.co.th/th/events-promotions/promotions-rewards/aiavisa-kcc",
+   "seen": null
+  },
+  {
+   "bank": "กรุงศรี คอนซูมเมอร์",
+   "title": "AIA แบ่งจ่ายเบี้ยประกันภัยปีแรก 0% นาน 4 เดือน รับคะแนนสะสมตามปกติ พร้อมรับเครดิตเงินคืน X2",
+   "end": "2026-12-31",
+   "url": "https://www.aia.co.th/th/events-promotions/promotions-rewards/kcc",
+   "seen": null
+  },
+  {
+   "bank": "กรุงศรี คอนซูมเมอร์",
+   "title": "รับพิเศษ 3 ต่อ เมื่อชำระเบี้ยประกันภัยเอไอเอ ผ่านบัตรเครดิต เอไอเอ วีซ่า",
+   "end": "2027-01-31",
+   "url": "https://www.aia.co.th/th/events-promotions/promotions-rewards/kcc-acquisition",
+   "seen": null
+  },
+  {
+   "bank": "กรุงศรี คอนซูมเมอร์",
+   "title": "แบ่งชำระรายเดือน เฉพาะเบี้ยปีต่ออายุ ผ่านบัตรเครดิตในเครือกรุงศรี คอนซูมเมอร์",
+   "end": "2026-12-31",
+   "url": "https://www.aia.co.th/th/events-promotions/promotions-rewards/kcc-ry",
+   "seen": null
+  },
+  {
+   "bank": "กรุงศรี คอนซูมเมอร์",
+   "title": "รับเงินคืน 2 ต่อเมื่อจ่ายเบี้ยประกันเอไอเอกับบัตรเครดิตกรุงศรี",
+   "end": "2026-12-31",
+   "url": "https://www.aia.co.th/th/events-promotions/promotions-rewards/kcc-cashback",
+   "seen": null
+  },
+  {
+   "bank": "กรุงศรี คอนซูมเมอร์",
+   "title": "ซื้อประกันชีวิต กับบัตรเครดิตโลตัส รับเครดิตเงินคืนสูงสุด 30,400 บาท",
+   "end": "2027-02-28",
+   "url": "https://www.aia.co.th/th/events-promotions/creditcards/LMP",
+   "seen": null
+  },
+  {
+   "bank": "กรุงเทพ",
+   "title": "รับสิทธิผ่อนชำระ 0% นาน 4 เดือน สำหรับเบี้ยประกันภัยปีแรก ผ่านบัตรเครดิตธนาคารกรุงเทพ",
+   "end": "2026-12-31",
+   "url": "https://www.aia.co.th/th/events-promotions/promotions-rewards/bbl",
+   "seen": null
+  },
+  {
+   "bank": "KTC",
+   "title": "สิทธิพิเศษจากบัตรเครดิต KTC เพียงสมัครบริการ หักบัญชีอัตโนมัติแบบต่อเนื่อง รับสิทธิผ่อนชำระ 0% นาน 4 เดือน สำหรับเบี้ยประกันภัยปีแรก",
+   "end": "2026-12-31",
+   "url": "https://www.aia.co.th/th/events-promotions/promotions-rewards/ktc-autopay",
+   "seen": null
+  },
+  {
+   "bank": "KTC",
+   "title": "บัตรเครดิต KTC เมื่อชำระค่าเบี้ยประกันภัย AIA แบบเต็มจำนวน ทั้งเบี้ยประกันภัยปีแรกและปีต่ออายุ",
+   "end": "2026-12-31",
+   "url": "https://www.aia.co.th/th/events-promotions/promotions-rewards/ktc",
+   "seen": null
+  },
+  {
+   "bank": "KTC",
+   "title": "ผ่อนเบี้ยประกันภัยปีต่ออายุ นานสูงสุด 10 เดือน กับบัตรเครดิต KTC",
+   "end": "2026-12-31",
+   "url": "https://www.aia.co.th/th/events-promotions/promotions-rewards/ktc-installment",
+   "seen": null
+  },
+  {
+   "bank": "KTC",
+   "title": "รับสิทธิ์ผ่อนเบี้ยประกันภัยปีต่ออายุ 0% นาน 3 เดือน ด้วยบัตรเครดิต KTC MASTERCARD",
+   "end": "2026-12-31",
+   "url": "https://www.ktc.co.th/promotion/insurance-investment/health-insurance/aia-x-mastercard",
+   "seen": null
+  },
+  {
+   "bank": "KBank",
+   "title": "บัตรนี้ K เลย ซื้อหรือต่อประกัน คุ้มครองทุกโมเมนต์ พร้อมรับเงินคืนคุ้ม",
+   "end": "2026-12-31",
+   "url": "https://www.aia.co.th/th/events-promotions/promotions-rewards/kbank",
+   "seen": null
+  },
+  {
+   "bank": "UOB",
+   "title": "รับเครดิตเงินคืนสูงสุด 2,000 บาท เมื่อชำระเบี้ยประกันปีแรกหรือปีต่ออายุแบบเต็มจำนวน",
+   "end": "2026-12-31",
+   "url": "https://www.aia.co.th/th/events-promotions/promotions-rewards/uob",
+   "seen": null
+  },
+  {
+   "bank": "UOB",
+   "title": "สิทธิพิเศษสำหรับบัตรเครดิต UOB เมื่อชำระเบี้ยประกันชีวิตกับ บริษัท เอไอเอ จำกัด",
+   "end": "2026-12-31",
+   "url": "https://www.aia.co.th/th/events-promotions/promotions-rewards/uob-autopay",
+   "seen": null
+  },
+  {
+   "bank": "CardX และ SCB WEALTH by CardX",
+   "title": "สิทธิพิเศษสำหรับบัตรเครดิต CardX และ SCB WEALTH by CardX เมื่อชำระเบี้ยประกันชีวิตกับ บริษัท เอไอเอ จำกัด",
+   "end": "2026-12-31",
+   "url": "https://www.aia.co.th/th/events-promotions/promotions-rewards/scb",
+   "seen": null
+  },
+  {
+   "bank": "ttb",
+   "title": "รับสิทธิผ่อนชำระ 0% นาน 4 เดือน สำหรับเบี้ยประกันภัยปีแรก ผ่านบัตรเครดิต ttb",
+   "end": "2026-12-31",
+   "url": "https://www.aia.co.th/th/events-promotions/promotions-rewards/ttb",
+   "seen": null
+  },
+  {
+   "bank": "ttb",
+   "title": "ttb so goood รับอัตราดอกเบี้ยพิเศษ 0% นาน 3 เดือน หรือดอกเบี้ยพิเศษ 0.59% นานสูงสุด 10 เดือน",
+   "end": "2026-12-31",
+   "url": "https://www.aia.co.th/th/events-promotions/promotions-rewards/ttb-ry",
+   "seen": null
+  }
+ ],
+ "camps": [
+  {
+   "title": "แจกฟรี! ประกันอุบัติเหตุ คุ้มครองสูงสุด 250,000 บาท",
+   "end": null,
+   "url": "https://liff.line.me/2008717560-cXt6roYz/freepa/ny2027/dmt",
+   "seen": null
+  },
+  {
+   "title": "ซื้อประกันเอไอเอ รับ Central E-voucher มูลค่า 1,000 บาท",
+   "end": "2026-12-31",
+   "url": "https://liff.line.me/2008717560-72u1ODAS/promotions-rewards/dmtq426",
+   "seen": null
+  },
+  {
+   "title": "โครงการสำหรับลูกค้ายกเว้นเบี้ยประกันภัยหลักปีสุดท้าย",
+   "end": "2026-12-31",
+   "url": "https://www.aia.co.th/th/events-promotions/promotions-rewards/waive-lyp-q426",
+   "seen": null
+  },
+  {
+   "title": "โครงการสำหรับลูกค้ากรมธรรม์ครบสัญญา รับฟรี บัตรของขวัญโลตัสเมื่อซื้อกรมธรรม์ใหม่",
+   "end": null,
+   "url": "https://www.aia.co.th/th/events-promotions/promotions-rewards/maturity.html",
+   "seen": null
+  }
+ ]
+}
