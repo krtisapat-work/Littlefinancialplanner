@@ -1,7 +1,6 @@
 /* แท็บคำนวณ IRR: กระแสเงินสดของแบบประกันที่ถือจนครบสัญญา คิดแบบเดียวกับ XIRR ของ Excel
    XIRR หาอัตรา r ที่ทำให้ ผลรวมของ กระแสเงินสด / (1+r)^((วันที่ - วันแรก)/365) = 0
    ใช้ข้อมูลเบี้ยและเงินคืนจาก DATA, BEN และ LI999 ใน index.html */
-const IRR_MONTH_FACTOR=0.09;            // เบี้ยรายเดือน = เบี้ยรายปี x 0.09
 const IRR_DAY=86400000;
 let irrState=null, irrLast=null, irrCmpLast=null;
 /* แบบที่ไม่มีตารางเบี้ยในเว็บ ผู้ใช้กรอกเบี้ยจากใบเสนอขาย: จ่าย 5 ปี ครบสัญญาอายุ 99 (โบรชัวร์ Legacy Prestige Protection 10/2024) */
@@ -46,14 +45,13 @@ function irrPlan(id,o){
   if(!recv.length) return null;
   return {prem:s.prem,pay:Math.min(s.pay,s.rows.length),N:Math.max(...recv.map(r=>r.yr)),recv,floor:spec.matFloor};
 }
-/* กระแสเงินสดเต็มตาราง: ทุกปี (step 12) หรือทุกเดือน (step 1) แล้วต่อด้วยแถวภาษีรายปีภาษี */
-function irrCalc(plan,o,freq){
-  const step=freq==='month'?1:12, inst=freq==='month'?Math.round(o.prem*o.factor*100)/100:o.prem;
+/* กระแสเงินสดเต็มตาราง: ทุกปี แล้วต่อด้วยแถวภาษีรายปีภาษี */
+function irrCalc(plan,o){
   const rows=[];
-  for(let m=0;m<=plan.N*12;m+=step){
-    const rv=m%12===0?plan.recv.filter(r=>r.yr===m/12):[];
+  for(let y=0;y<=plan.N;y++){
+    const rv=plan.recv.filter(r=>r.yr===y);
     const pct=rv.reduce((s,r)=>s+r.pct,0);
-    rows.push({m,date:irrEdate(o.start,m),prem:m<plan.pay*12?inst:0,pct,recv:pct/100*o.sa,mat:rv.some(r=>r.mat),ann:rv.some(r=>r.ann)});
+    rows.push({y,date:irrEdate(o.start,y*12),prem:y<plan.pay?o.prem:0,pct,recv:pct/100*o.sa,mat:rv.some(r=>r.mat),ann:rv.some(r=>r.ann)});
   }
   const mr=plan.floor&&rows.find(r=>r.mat);     // เงินครบสัญญาไม่ต่ำกว่าเบี้ยที่จ่ายจริง
   if(mr) mr.recv=Math.max(mr.recv,rows.reduce((s,r)=>s+r.prem-(plan.floor==='net'&&r!==mr?r.recv:0),0));
@@ -67,8 +65,8 @@ function irrCalc(plan,o,freq){
   const cf=rows.map(r=>r.recv-r.prem), ds=rows.map(r=>r.date);
   const sum=(a,k)=>a.reduce((s,r)=>s+r[k],0);
   const base=xirr(cf,ds), withTax=xirr(cf.concat(tax.map(t=>t.saved)),ds.concat(tax.map(t=>t.date)));
-  const g=irrSolve(cf,cf.map((_,i)=>i*step/12));
-  return {freq,step,inst,rows,tax,prem:sum(rows,'prem'),recv:sum(rows,'recv'),saved:sum(tax,'saved'),base,withTax,grid:g};
+  const g=irrSolve(cf,cf.map((_,i)=>i));
+  return {rows,tax,prem:sum(rows,'prem'),recv:sum(rows,'recv'),saved:sum(tax,'saved'),base,withTax,grid:g};
 }
 
 /* ---------- หน้าจอ ---------- */
@@ -109,8 +107,6 @@ function irrInit(){
     <div class="fld only2"><label for="irrAmt" id="irrAmtLab">เบี้ยรายปีต่อแบบ (บาท)</label><input id="irrAmt" type="text" inputmode="numeric" autocomplete="off" value="100,000"><div class="psub">แก้ทุนและเบี้ยรายแบบได้ในตารางผล</div></div>
     <div class="fld only1"><label for="irrSA">ทุนประกัน (บาท)</label><input id="irrSA" type="text" inputmode="numeric" autocomplete="off"></div>
     <div class="fld only1"><label for="irrPrem">เบี้ยรายปี (บาท)</label><input id="irrPrem" type="text" inputmode="numeric" autocomplete="off"><div class="psub" id="irrPremHint"></div></div>
-    <div class="fld"><label for="irrFreq">งวดจ่ายเบี้ย</label><select id="irrFreq"><option value="year">รายปี</option><option value="month">รายเดือน</option></select></div>
-    <div class="fld"><label for="irrFactor">ตัวคูณเบี้ยรายเดือน (เทียบเบี้ยรายปี)</label><input id="irrFactor" type="number" min="0.08" max="0.12" step="0.001" value="${IRR_MONTH_FACTOR}"><div class="psub" id="irrFactorHint"></div></div>
     <div class="fld"><label for="irrStart">วันที่เริ่มสัญญา</label><input id="irrStart" type="date" value="${iso}"></div>
     <h4 class="irrh">สิทธิลดหย่อนภาษี</h4>
     <div class="fld"><label for="irrRate">ขั้นภาษีสูงสุดของลูกค้า</label><select id="irrRate">${[0,.05,.1,.15,.2,.25,.3,.35].map(r=>`<option value="${r}"${r===.2?' selected':''}>${Math.round(r*100)}%</option>`).join('')}<option value="net">คิดจากเงินได้สุทธิ</option></select></div>
@@ -129,7 +125,7 @@ function irrInit(){
   irrEl('SA').addEventListener('input',()=>{ grpCaret(irrEl('SA')); irrResetPrem(); });
   irrCmpBind();
   ['Prem','Net','Cap'].forEach(k=>irrEl(k).addEventListener('input',()=>{ grpCaret(irrEl(k)); if(k==='Prem') irrState.typed=true; renderIrr(); }));
-  ['Freq','Factor','Start','Rate','When'].forEach(k=>irrEl(k).addEventListener('input',renderIrr));
+  ['Start','Rate','When'].forEach(k=>irrEl(k).addEventListener('input',renderIrr));
   // อายุและเพศที่หัวเว็บเปลี่ยน ให้แท็บนี้เปลี่ยนตาม
   document.getElementById('cAge').addEventListener('input',e=>{ irrEl('Age').value=e.target.value; irrResetPrem(); });
   document.getElementById('cGender').addEventListener('change',e=>{ irrEl('Gender').value=e.target.value; irrResetPrem(); });
@@ -159,7 +155,7 @@ function irrResetPrem(prem){            // ข้อมูลที่ใช้�
 function irrInputs(){
   const age=parseInt(irrEl('Age').value,10), net=irrEl('Rate').value==='net';
   return {age:Number.isFinite(age)?age:-1,gender:irrEl('Gender').value,sa:irrNum('SA'),term:irrEl('Term').value,prem:irrNum('Prem'),
-    factor:parseFloat(irrEl('Factor').value)||0,start:irrDate(irrEl('Start').value),freq:irrEl('Freq').value,
+    start:irrDate(irrEl('Start').value),
     cap:irrNum('Cap'),when:irrEl('When').value,netMode:net,tax:{rate:net?0:parseFloat(irrEl('Rate').value),net:net?irrNum('Net'):0}};
 }
 function irrProblem(p,o,plan){
@@ -169,22 +165,19 @@ function irrProblem(p,o,plan){
   if(o.sa<r.min||o.sa>r.max) return 'ทุนประกันของแบบนี้ต้องอยู่ระหว่าง '+fmt(r.min)+(r.max<Infinity?' ถึง '+fmt(r.max):' ขึ้นไป')+' บาท';
   if(!o.prem) return IRR_MANUAL[p.id]?'แบบนี้ไม่มีตารางเบี้ยในเว็บ กรอกเบี้ยรายปีจากใบเสนอขาย':'กรอกเบี้ยรายปีก่อน';
   if(!o.start) return 'เลือกวันที่เริ่มสัญญาก่อน';
-  if(!(o.factor>=.08&&o.factor<=.12)) return 'ตัวคูณเบี้ยรายเดือนต้องอยู่ระหว่าง 0.08 ถึง 0.12';
   if(o.netMode&&!o.tax.net) return 'กรอกเงินได้สุทธิต่อปี หรือเลือกขั้นภาษีแทน';
   return '';
 }
 function renderIrr(){
-  if(irrState.cmp){ irrEl('NetRow').classList.toggle('on',irrEl('Rate').value==='net'); irrEl('FactorHint').textContent='เบี้ยรายเดือน = เบี้ยรายปี คูณตัวเลขนี้ ให้ยืนยันกับใบเสนอขาย'; return renderIrrCmp(); }
+  if(irrState.cmp){ irrEl('NetRow').classList.toggle('on',irrEl('Rate').value==='net'); return renderIrrCmp(); }
   const id=irrEl('Prod').value, p=byId[id], o=irrInputs(), plan=irrPlan(id,o), out=irrEl('Out');
   irrEl('NetRow').classList.toggle('on',o.netMode);
   irrEl('PremHint').textContent=irrState.typed?'ใช้เบี้ยที่กรอกเอง':IRR_MANUAL[id]?'ไม่มีตารางเบี้ยในเว็บ กรอกจากใบเสนอขาย':id==='lifetime_income_999'?'ประมาณจากตัวอย่างในโบรชัวร์ (หญิง 35 ปี) ให้แก้ตามใบเสนอขายจริง':'จากตารางเบี้ยในโบรชัวร์ แก้ตามใบเสนอขายได้';
-  irrEl('FactorHint').textContent='เบี้ยเดือนละ '+irrMoney(o.prem*o.factor)+' บาท รวมปีละ '+fmt(o.prem*o.factor*12)+' บาท ให้ยืนยันกับใบเสนอขาย';
   const bad=irrProblem(p,o,plan); irrLast=null;
   if(bad){ out.innerHTML='<div class="taxbox" role="status"><h4>ยังคำนวณไม่ได้</h4><div>'+bad+'</div></div>'; return; }
-  const Y=irrCalc(plan,o,'year'), M=irrCalc(plan,o,'month'), R=o.freq==='month'?M:Y;
-  irrLast={id,p,o,plan,Y,M};
+  const R=irrCalc(plan,o);
+  irrLast={id,p,o,plan,R};
   const add=(a)=>a.base==null||a.withTax==null?null:a.withTax-a.base;
-  const mth=v=>v==null?'คำนวณไม่ได้':((Math.pow(1+v,1/12)-1)*100).toFixed(4)+'%';
   const line=(k,a,b,cls)=>`<tr${cls?` class="${cls}"`:''}><th scope="row">${k}</th><td class="num">${a}</td><td class="num">${b}</td></tr>`;
   out.innerHTML=`
    <div class="sumrow">
@@ -194,13 +187,9 @@ function renderIrr(){
    </div>
    <div class="taxbox"><h4>คำตอบสำหรับลูกค้า</h4><p class="irrsay" id="irrSay">${irrSay(p,o,plan,R)}</p>
     <div class="irrbtns"><button type="button" class="b-detail" onclick="irrCopy(this)">คัดลอกข้อความ</button><button type="button" class="b-xls" onclick="exportIrr()">ดาวน์โหลด Excel</button></div></div>
-   <div class="taxbox"><h4>เทียบก่อนและหลังรวมภาษี (จ่าย${o.freq==='month'?'รายเดือน':'รายปี'})</h4>
+   <div class="taxbox"><h4>เทียบก่อนและหลังรวมภาษี</h4>
     <div class="irrscroll"><table class="bentbl irrtbl"><thead><tr><th scope="col">รายการ</th><th scope="col">ไม่รวมภาษี</th><th scope="col">รวมภาษี</th></tr></thead><tbody>
-    ${line('เบี้ยที่จ่ายทั้งหมด',fmt(R.prem),fmt(R.prem))}${line('ภาษีที่ประหยัดได้','0',fmt(R.saved))}${line('เงินที่จ่ายจริงสุทธิ',fmt(R.prem),fmt(R.prem-R.saved))}${line('เงินคืนและเงินครบสัญญา',fmt(R.recv),fmt(R.recv))}${line('ส่วนต่างที่ได้',fmt(R.recv-R.prem),fmt(R.recv-R.prem+R.saved))}${line('IRR ต่อปี (XIRR)',irrPct(R.base),irrPct(R.withTax),'irrsel')}${line('เทียบเป็นอัตราต่อเดือน',mth(R.base),mth(R.withTax))}
-    </tbody></table></div></div>
-   <div class="taxbox"><h4>เทียบจ่ายรายปีกับรายเดือน</h4>
-    <div class="irrscroll"><table class="bentbl irrtbl"><thead><tr><th scope="col">รายการ</th><th scope="col">จ่ายรายปี</th><th scope="col">จ่ายรายเดือน</th></tr></thead><tbody>
-    ${line('เบี้ยต่องวด',irrMoney(Y.inst),irrMoney(M.inst))}${line('เบี้ยที่จ่ายทั้งหมด',fmt(Y.prem),fmt(M.prem))}${line('ภาษีที่ประหยัดได้',fmt(Y.saved),fmt(M.saved))}${line('IRR ต่อปี ไม่รวมภาษี',irrPct(Y.base),irrPct(M.base))}${line('IRR ต่อปี รวมภาษี',irrPct(Y.withTax),irrPct(M.withTax),'irrsel')}${line('ส่วนเพิ่มจากภาษี',irrPts(add(Y)),irrPts(add(M)))}
+    ${line('เบี้ยที่จ่ายทั้งหมด',fmt(R.prem),fmt(R.prem))}${line('ภาษีที่ประหยัดได้','0',fmt(R.saved))}${line('เงินที่จ่ายจริงสุทธิ',fmt(R.prem),fmt(R.prem-R.saved))}${line('เงินคืนและเงินครบสัญญา',fmt(R.recv),fmt(R.recv))}${line('ส่วนต่างที่ได้',fmt(R.recv-R.prem),fmt(R.recv-R.prem+R.saved))}${line('IRR ต่อปี (XIRR)',irrPct(R.base),irrPct(R.withTax),'irrsel')}
     </tbody></table></div></div>
    <div class="taxbox"><h4>กระแสเงินสด</h4>${irrFlowTable(R)}</div>
    <div class="taxbox"><h4>วิธีคิดและข้อจำกัด</h4><ul class="irrnote">
@@ -214,9 +203,8 @@ function renderIrr(){
 }
 function irrMoney(v){ return v.toLocaleString('en-US',{maximumFractionDigits:2}); }
 function irrSay(p,o,plan,R){
-  const per=o.freq==='month'?'เดือนละ':'ปีละ';
   const tax=R.saved>0?` เมื่อรวมภาษีที่ประหยัดได้ ${fmt(R.saved)} บาท ${o.netMode?'จากเงินได้สุทธิ '+fmt(o.tax.net)+' บาท':'ที่ขั้นภาษี '+Math.round(o.tax.rate*100)+'%'} IRR เป็น ${irrPct(R.withTax)} ต่อปี เพิ่มขึ้น ${irrPts(R.withTax-R.base).replace('+','')} ต่อปี`:' กรณีนี้ไม่มีภาษีที่ประหยัดได้';
-  return `${p.en} ทุนประกัน ${fmt(o.sa)} บาท จ่ายเบี้ย${per} ${irrMoney(R.inst)} บาท ${plan.pay} ปี รวม ${fmt(R.prem)} บาท รับเงินตลอดสัญญา ${fmt(R.recv)} บาท คิดเป็น IRR ${irrPct(R.base)} ต่อปี${tax}`;
+  return `${p.en} ทุนประกัน ${fmt(o.sa)} บาท จ่ายเบี้ยปีละ ${irrMoney(o.prem)} บาท ${plan.pay} ปี รวม ${fmt(R.prem)} บาท รับเงินตลอดสัญญา ${fmt(R.recv)} บาท คิดเป็น IRR ${irrPct(R.base)} ต่อปี${tax}`;
 }
 async function irrCopy(b){
   const t=irrEl('Say').textContent; let ok=false;
@@ -225,14 +213,14 @@ async function irrCopy(b){
   b.textContent=ok?'คัดลอกแล้ว':'คัดลอกไม่ได้ ให้เลือกข้อความเอง'; setTimeout(()=>{ b.textContent='คัดลอกข้อความ'; },2000);
 }
 function irrFlowTable(R){
-  const ev=R.rows.filter(r=>r.prem||r.recv).map(r=>({d:r.date,k:irrLabel(r,R),p:r.prem,r:r.recv,t:0}))
+  const ev=R.rows.filter(r=>r.prem||r.recv).map(r=>({d:r.date,k:irrLabel(r),p:r.prem,r:r.recv,t:0}))
     .concat(R.tax.filter(t=>t.saved>0).map(t=>({d:t.date,k:'ภาษีปี '+(t.yr+543),p:0,r:0,t:t.saved}))).sort((a,b)=>a.d-b.d);
   const z=v=>v?fmt(v):'';
   return `<div class="irrscroll irrflow" tabindex="0" role="region" aria-label="ตารางกระแสเงินสด"><table class="bentbl irrtbl"><thead><tr><th scope="col">วันที่</th><th scope="col">รายการ</th><th scope="col">จ่ายเบี้ย</th><th scope="col">รับเงิน</th><th scope="col">ภาษีที่ประหยัด</th></tr></thead><tbody>${ev.map(e=>`<tr><td>${irrDateTh(e.d)}</td><td>${e.k}</td><td class="num">${z(e.p)}</td><td class="num irrup">${z(e.r)}</td><td class="num irrup">${z(e.t)}</td></tr>`).join('')}</tbody></table></div>`;
 }
-function irrLabel(r,R){
-  const a=[]; if(r.prem) a.push('เบี้ยงวดที่ '+(r.m/R.step+1));
-  if(r.recv) a.push(r.ann?'บำนาญ':r.mat?'เงินครบสัญญา':'เงินคืนสิ้นปีที่ '+r.m/12);
+function irrLabel(r){
+  const a=[]; if(r.prem) a.push('เบี้ยงวดที่ '+(r.y+1));
+  if(r.recv) a.push(r.ann?'บำนาญ':r.mat?'เงินครบสัญญา':'เงินคืนสิ้นปีที่ '+r.y);
   return a.join(' และ');
 }
 function openIrr(id,o){ switchTab('irr'); irrPick(id,o); }
@@ -250,7 +238,7 @@ const IRR_XNOTES=['ช่องสีเหลืองแก้ได้ ผล
   'เบี้ยจ่ายต้นงวด เงินคืนรับวันครบรอบปีกรมธรรม์ ลูกค้ามีชีวิตอยู่และถือจนครบสัญญา ไม่ฝากเงินคืนไว้กับบริษัท',
   'ไม่รวมเงินปันผล ผลตอบแทนที่ไม่รับรองการจ่าย และมูลค่าความคุ้มครองชีวิต',
   'ภาษีคิดเฉพาะเบี้ยหลักส่วนที่เข้าเงื่อนไขลดหย่อน เวนคืนก่อน 10 ปีอาจผิดเงื่อนไขและต้องคืนภาษี',
-  'เบี้ยรายเดือนใช้ตัวคูณประมาณ ให้ยืนยันกับใบเสนอขาย ผลประโยชน์จริงเป็นไปตามกรมธรรม์'];
+  'คิดแบบจ่ายเบี้ยรายปี ให้ยืนยันเบี้ยกับใบเสนอขาย ผลประโยชน์จริงเป็นไปตามกรมธรรม์'];
 const irrWho=o=>(o.gender==='M'?'ชาย':'หญิง')+' อายุ '+o.age+' ปี';
 const irrCmpName=x=>x.p.en+(x.p.terms.length>1?' '+(TERMNAME[x.term]||x.term):'');
 const irrShort=x=>irrCmpName(x).replace(/^AIA /,'').replace(/ \((Non Par|Par|New|Index-Linked)\)/,'').replace(/ \(แบบจนถึงอายุ 60\)/,'');
@@ -288,14 +276,14 @@ function irrCmpRow(key,g){
   o.sa=ov.sa!=null?ov.sa:g.basis==='sa'?Math.min(r.max,Math.max(r.min,g.amt)):irrSAFor(p,o,g.amt);
   x.plan=irrPlan(id,o); o.prem=ov.prem!=null?ov.prem:x.plan&&x.plan.prem?Math.round(x.plan.prem*100)/100:0;
   x.bad=!g.amt?'กรอก'+(g.basis==='sa'?'ทุนประกัน':'เบี้ยรายปี')+'ก่อน':irrProblem(p,o,x.plan);
-  if(!x.bad) x.R=irrCalc(x.plan,o,g.freq);
+  if(!x.bad) x.R=irrCalc(x.plan,o);
   x.hint=ov.sa!=null||ov.prem!=null?'':g.basis==='sa'?(o.sa>g.amt?'ใช้ทุนขั้นต่ำของแบบ':o.sa<g.amt?'ใช้ทุนสูงสุดของแบบ':''):o.prem>g.amt+.005?'ทุนขั้นต่ำ เกินงบ':o.sa===r.max&&o.prem<g.amt?'ทุนสูงสุด':'';
   return x;
 }
-const irrCmpOut=x=>{ const R=x.R; return {per:x.o.freq==='month'?'เดือนละ '+irrMoney(R.inst):'',prem:fmt(R.prem),recv:fmt(R.recv),saved:fmt(R.saved),base:irrPct(R.base),tax:irrPct(R.withTax),add:R.base==null||R.withTax==null?'คำนวณไม่ได้':irrPts(R.withTax-R.base)}; };
+const irrCmpOut=x=>{ const R=x.R; return {prem:fmt(R.prem),recv:fmt(R.recv),saved:fmt(R.saved),base:irrPct(R.base),tax:irrPct(R.withTax),add:R.base==null||R.withTax==null?'คำนวณไม่ได้':irrPts(R.withTax-R.base)}; };
 function irrCmpTr(x){
   const nm=irrShort(x), pl=x.plan, inp=(k,v,l)=>`<input type="text" inputmode="numeric" autocomplete="off" data-k="${k}" value="${v?irrMoney(v):''}" aria-label="${l} ${nm}">`;
-  const head=`<th scope="row">${nm}<small>${IRR_CATSHORT[x.p.cat]}${pl?` จ่าย ${pl.pay} ปี ถือ ${pl.N} ปี`:''}</small></th><td>${inp('sa',x.o.sa,'ทุนประกัน')}<small data-o="hint">${x.hint}</small></td><td>${inp('prem',x.o.prem,'เบี้ยรายปี')}<small data-o="per">${x.R?irrCmpOut(x).per:''}</small></td>`;
+  const head=`<th scope="row">${nm}<small>${IRR_CATSHORT[x.p.cat]}${pl?` จ่าย ${pl.pay} ปี ถือ ${pl.N} ปี`:''}</small></th><td>${inp('sa',x.o.sa,'ทุนประกัน')}<small data-o="hint">${x.hint}</small></td><td>${inp('prem',x.o.prem,'เบี้ยรายปี')}</td>`;
   const act=`<td><div class="irract">${x.R?'<button type="button" data-act="open" aria-label="ดูรายละเอียด '+nm+'">ดู</button>':''}<button type="button" data-act="del" aria-label="เอา ${nm} ออก">เอาออก</button></div></td>`;
   if(x.bad) return `<tr data-key="${x.key}">${head}<td class="irrbad" colspan="6">${x.bad}</td>${act}</tr>`;
   const v=irrCmpOut(x), td=(k,c)=>`<td class="num${c||''}" data-o="${k}">${v[k]}</td>`;
@@ -310,13 +298,13 @@ function irrCmpCalc(){
 }
 function irrCmpSay(g,ok){
   const tax=g.netMode?'เงินได้สุทธิ '+fmt(g.tax.net)+' บาท':'ขั้นภาษี '+Math.round(g.tax.rate*100)+'%';
-  return `เทียบ IRR ${irrWho(g)} จ่ายเบี้ย${g.freq==='month'?'รายเดือน':'รายปี'} ${tax}\n`+ok.map((x,i)=>`${i+1}. ${irrCmpName(x)} เบี้ย${g.freq==='month'?'เดือน':'ปี'}ละ ${irrMoney(x.R.inst)} บาท จ่าย ${x.plan.pay} ปี ถือ ${x.plan.N} ปี IRR ${irrPct(x.R.base)} รวมภาษี ${irrPct(x.R.withTax)} (เพิ่ม ${irrPts(x.R.withTax-x.R.base).replace('+','')})`).join('\n');
+  return `เทียบ IRR ${irrWho(g)} จ่ายเบี้ยรายปี ${tax}\n`+ok.map((x,i)=>`${i+1}. ${irrCmpName(x)} เบี้ยปีละ ${irrMoney(x.o.prem)} บาท จ่าย ${x.plan.pay} ปี ถือ ${x.plan.N} ปี IRR ${irrPct(x.R.base)} รวมภาษี ${irrPct(x.R.withTax)} (เพิ่ม ${irrPts(x.R.withTax-x.R.base).replace('+','')})`).join('\n');
 }
 function renderIrrCmp(){
   const {g,ok,bad}=irrCmpCalc(), out=irrEl('Out');
   if(!ok.length&&!bad.length){ out.innerHTML='<div class="taxbox" role="status"><h4>ยังไม่ได้เลือกแบบประกัน</h4><div>ติ๊กแบบที่ต้องการเทียบอย่างน้อย 1 แบบ</div></div>'; return; }
   const th=['แบบประกัน','ทุนประกัน','เบี้ยรายปี','เบี้ยที่จ่ายทั้งหมด','รับเงินตลอดสัญญา','ภาษีที่ประหยัด','IRR ไม่รวมภาษี','IRR รวมภาษี','ส่วนเพิ่มจากภาษี'];
-  out.innerHTML=`<div class="taxbox"><div class="irrcmphd"><h4>เปรียบเทียบ ${ok.length+bad.length} แบบ (จ่าย${g.freq==='month'?'รายเดือน':'รายปี'})</h4><label>เรียงตาม<select id="irrSort">${Object.keys(IRR_SORT).map(k=>`<option value="${k}"${k===(irrState.sort||'tax')?' selected':''}>${IRR_SORT[k][0]}</option>`).join('')}</select></label></div>
+  out.innerHTML=`<div class="taxbox"><div class="irrcmphd"><h4>เปรียบเทียบ ${ok.length+bad.length} แบบ</h4><label>เรียงตาม<select id="irrSort">${Object.keys(IRR_SORT).map(k=>`<option value="${k}"${k===(irrState.sort||'tax')?' selected':''}>${IRR_SORT[k][0]}</option>`).join('')}</select></label></div>
     <div class="irrscroll irrflow irrcmp" tabindex="0" role="region" aria-label="ตารางเปรียบเทียบ IRR"><table class="bentbl irrtbl"><thead><tr>${th.map(t=>`<th scope="col">${t}</th>`).join('')}<th scope="col">จัดการ</th></tr></thead><tbody>${ok.concat(bad).map(irrCmpTr).join('')}</tbody></table></div></div>
    ${ok.length?`<div class="taxbox"><h4>ข้อความสรุปส่งลูกค้า</h4><p class="irrsay" id="irrSay">${irrCmpSay(g,ok)}</p><div class="irrbtns"><button type="button" class="b-detail" onclick="irrCopy(this)">คัดลอกข้อความ</button><button type="button" class="b-xls" onclick="exportIrr()">ดาวน์โหลด Excel</button></div></div>`:''}
    <div class="taxbox"><h4>วิธีคิดและข้อจำกัด</h4><ul class="irrnote"><li>${IRR_NOTE_HOLD}</li><li>ภาษีคิดทีละแบบ เหมือนซื้อแบบนั้นแบบเดียว ถ้าซื้อหลายแบบพร้อมกันต้องแบ่งสิทธิลดหย่อน</li>${IRR_XNOTES.slice(1).map(n=>`<li>${n}</li>`).join('')}<li>${IRR_NOTE_FLOORS}</li><li>${IRR_NOTE_CI}</li><li>แบบยูนิตลิงค์ไม่อยู่ในรายการ เพราะผลตอบแทนขึ้นกับกองทุนและไม่มีเงินครบสัญญาที่รับรอง</li></ul></div>`;
@@ -337,7 +325,7 @@ function irrCmpPatch(tr,k){
   other.value=x.o[k==='sa'?'prem':'sa']?irrMoney(x.o[k==='sa'?'prem':'sa']):'';
   const bad=tr.querySelector('.irrbad');
   if(x.bad||bad){ const cells=[...tr.children].slice(3), t=document.createElement('tbody'); t.innerHTML=irrCmpTr(x); const nw=[...t.firstElementChild.children].slice(3); cells.forEach(c=>c.remove()); tr.append(...nw); }
-  tr.querySelector('[data-o=hint]').textContent=x.hint; tr.querySelector('[data-o=per]').textContent=x.R?irrCmpOut(x).per:'';
+  tr.querySelector('[data-o=hint]').textContent=x.hint;
   if(x.R){ const v=irrCmpOut(x); tr.querySelectorAll('td.num[data-o]').forEach(td=>{ td.textContent=v[td.dataset.o]; }); }
   const say=irrEl('Say'); if(say&&ok.length) say.textContent=irrCmpSay(g,ok);
 }
@@ -371,13 +359,13 @@ const IRR_HR=3;                                           // แถวหัว�
 const irrC=(v,s,f)=>({v,s,f});
 const irrSpan=R=>({a:IRR_HR+1,z:IRR_HR+R.rows.length,tz:IRR_HR+R.rows.length+R.tax.length});
 function irrFlowRows(R,title,ref,tx,floor){
-  const C=irrC, yr=R.step===12, a=IRR_HR+1, z=IRR_HR+R.rows.length;
+  const C=irrC, a=IRR_HR+1, z=IRR_HR+R.rows.length;
   const rows=[[C(title,'title')],[C('ค่าลบคือเงินที่ลูกค้าจ่าย ค่าบวกคือเงินที่ลูกค้าได้รับ แถวภาษีอยู่ท้ายตาราง'+(floor?' เงินครบสัญญาไม่ต่ำกว่าเบี้ยที่จ่ายไป':''),'txt')],
-    [yr?'ปีที่ผ่านไป':'เดือนที่ผ่านไป','วันที่','รายการ','เบี้ยที่จ่าย','เงินคืน % ของทุน','เงินคืนและเงินครบสัญญา','ภาษีที่ประหยัด','กระแสเงินสด ไม่รวมภาษี','กระแสเงินสด รวมภาษี'].map(t=>C(t,'head'))];
+    ['ปีที่ผ่านไป','วันที่','รายการ','เบี้ยที่จ่าย','เงินคืน % ของทุน','เงินคืนและเงินครบสัญญา','ภาษีที่ประหยัด','กระแสเงินสด ไม่รวมภาษี','กระแสเงินสด รวมภาษี'].map(t=>C(t,'head'))];
   R.rows.forEach((r,i)=>{ const n=a+i, base=`${ref.sa}*E${n}`;
     const recv=floor&&r.mat?`MAX(${base},SUM($D$${a}:$D$${z})${floor==='net'?`-SUM($F$${a}:F${n-1})`:''})`:base;
-    rows.push([C(r.m/R.step,'int'),C(irrSerial(r.date),'date',`EDATE(${ref.start},A${n}${yr?'*12':''})`),C(irrLabel(r,R),'label'),
-      r.prem?C(r.prem,'num2',yr?ref.prem:ref.inst):C(0,'num2'),C(r.pct/100,'pctz'),C(r.recv,'num2',recv),C(0,'num2'),
+    rows.push([C(r.y,'int'),C(irrSerial(r.date),'date',`EDATE(${ref.start},A${n}*12)`),C(irrLabel(r),'label'),
+      r.prem?C(r.prem,'num2',ref.prem):C(0,'num2'),C(r.pct/100,'pctz'),C(r.recv,'num2',recv),C(0,'num2'),
       C(r.recv-r.prem,'num2',`F${n}-D${n}`),C(r.recv-r.prem,'num2',`F${n}-D${n}+G${n}`)]); });
   R.tax.forEach((t,i)=>{ const n=a+R.rows.length+i, tr=tx.top+i, T=k=>tx.pre+tx.c[k]+tr;
     rows.push([C('','ctr'),C(irrSerial(t.date),'date',T(4)),C(t.paid?'ภาษีที่ประหยัดของปี '+(t.yr+543):'ไม่มีเบี้ยในปีภาษีสุดท้าย','label',`IF(${T(1)}=0,"ไม่มีเบี้ยในปีภาษีสุดท้าย","ภาษีที่ประหยัดของปี "&(${T(0)}+543))`),C(0,'num2'),C(0,'pctz'),C(0,'num2'),C(t.saved,'num2',T(3)),C(0,'num2',`F${n}-D${n}`),C(t.saved,'num2',`F${n}-D${n}+G${n}`)]); });
@@ -391,7 +379,7 @@ function irrTaxRows(R,flow,ref,tx,bk){
   const rows=R.tax.map((t,i)=>{ const n=tx.top+i;
     return [C(t.yr,'int',i?`${A}${n-1}+1`:`YEAR(${ref.start})`),C(t.paid,'num2',`SUMPRODUCT((YEAR(${dt})=${A}${n})*${pr})`),C(t.ded,'num2',`MIN(${B}${n},${ref.cap})`),
       C(t.saved,'num2',`IF(${ref.net}>0,${T1(ref.net)}-${T1(`MAX(0,${ref.net}-${D}${n})`)},${D}${n}*${ref.tr})`),
-      C(irrSerial(t.date),'date',`IF(${B}${n}=0,${ref.start},IF(${ref.when}=1,DATE(${A}${n}+1,3,31),EDATE(${ref.start},(SUMPRODUCT((YEAR(${dt})<=${A}${n})*(${pr}>0))-1)*${R.step})))`)]; });
+      C(irrSerial(t.date),'date',`IF(${B}${n}=0,${ref.start},IF(${ref.when}=1,DATE(${A}${n}+1,3,31),EDATE(${ref.start},(SUMPRODUCT((YEAR(${dt})<=${A}${n})*(${pr}>0))-1)*12)))`)]; });
   const n=tx.top+R.tax.length, s=c=>`SUM(${c}${tx.top}:${c}${n-1})`;
   rows.push([C('รวม','lblB'),C(R.prem,'numB',s(B)),C(R.tax.reduce((x,t)=>x+t.ded,0),'numB',s(D)),C(R.saved,'numB',s(E)),C('','lblB')]);
   return rows;
@@ -404,67 +392,57 @@ function irrFormulas(R,flow,at){
   const q=irrSpan(R), rg=(c,z)=>`${flow}$${c}$${q.a}:$${c}$${z}`, h=rg('H',q.z), d=rg('B',q.z), h2=rg('I',q.tz), d2=rg('B',q.tz);
   return {prem:`SUM(${rg('D',q.z)})`,recv:`SUM(${rg('F',q.z)})`,saved:`SUM(${rg('G',q.tz)})`,base:`XIRR(${h},${d},${at.chk})`,
     tax:`IF(${at.net}>=0,XIRR(${h2},${d2},MAX(${at.base},0.01)),IFERROR(XIRR(${h2},${d2},${at.base}),XIRR(${h2},${d2},${at.base}/2)))`,
-    chk:R.step===12?`IRR(${h},0.01)`:`(1+IRR(${h},0.001))^12-1`};
+    chk:`IRR(${h},0.01)`};
 }
 function irrWorkbook(L){
-  const {p,o,plan,Y,M}=L, C=irrC, S="'สรุป IRR'!", T="'ภาษี'!", c5=['A','B','C','D','E'];
-  const ref={sa:'$B$8',prem:'$B$10',inst:'$B$12',start:'$B$13',cap:'$B$15',tr:'$B$16',net:'$B$17',when:'$B$18'};
+  const {p,o,plan,R}=L, C=irrC, S="'สรุป IRR'!", F="'กระแสเงินสด'!", tx={pre:"'ภาษี'!",c:['A','B','C','D','E'],top:4};
+  const ref={sa:'$B$8',prem:'$B$10',start:'$B$11',cap:'$B$13',tr:'$B$14',net:'$B$15',when:'$B$16'};
   for(const k in ref) ref[k]=S+ref[k];
-  const nm={Y:"'กระแสเงินสด รายปี'!",M:"'กระแสเงินสด รายเดือน'!"};
-  const taxTop={Y:4,M:4+Y.tax.length+4};                  // แถวแรกของข้อมูลภาษีแต่ละตาราง
-  const flow=(R,k)=>({name:nm[k].slice(1,-2),rows:irrFlowRows(R,'กระแสเงินสด จ่ายเบี้ย'+(k==='Y'?'รายปี':'รายเดือน'),ref,{pre:T,c:c5,top:taxTop[k]},plan.floor),
-    cols:[12,13,38,16,13,18,16,20,20],freeze:IRR_HR,land:true,heights:{1:26,3:34}});
-  // ภาษี
+  // ภาษี: ตารางปีภาษีทางซ้าย ขั้นภาษีทางขวา
   const bkt=irrBrackets(), nb=bkt.length-2, bk={lo:'$H$4:$H$'+(3+nb),step:'$J$4:$J$'+(3+nb)};
-  const taxRows=[[C('ภาษีที่ประหยัดได้ต่อปีภาษี','title')]];
-  [['Y',Y,'จ่ายเบี้ยรายปี'],['M',M,'จ่ายเบี้ยรายเดือน']].forEach(([k,R,h])=>{
-    const top=taxTop[k]; taxRows[top-3]=[C(h,'sec')]; taxRows[top-2]=IRR_TAXHEAD.map(t=>C(t,'head'));
-    irrTaxRows(R,nm[k],ref,{c:c5,top},bk).forEach((r,i)=>{ taxRows[top-1+i]=r; });
-  });
-  bkt.forEach((r,i)=>{ const row=taxRows[1+i]||(taxRows[1+i]=[]); r.forEach((c,x)=>{ row[7+x]=c; }); });
-  for(let i=0;i<taxRows.length;i++){ const r=taxRows[i]||(taxRows[i]=[]); for(let x=0;x<r.length;x++) if(r[x]===undefined) r[x]=null; }
+  const taxRows=[[C('ภาษีที่ประหยัดได้ต่อปีภาษี','title')],[],IRR_TAXHEAD.map(t=>C(t,'head')),...irrTaxRows(R,F,ref,tx,bk)];
+  bkt.forEach((r,i)=>{ const row=taxRows[1+i]||(taxRows[1+i]=[]); while(row.length<7) row.push(null); row.push(...r); });
   // สรุป
-  const res=(k,R)=>{ const c=k==='Y'?'B':'C', f=irrFormulas(R,nm[k],{net:c+'25',base:c+'26',chk:c+'31'});
-    return [[R.prem,'num',f.prem],[R.recv,'num',f.recv],[R.saved,'num',f.saved],
-      [R.recv-R.prem,'num',`${c}22-${c}21`],[R.recv-R.prem+R.saved,'num',`${c}22-${c}21+${c}23`],
-      [R.base,'pctB',f.base],[R.withTax,'pctB',f.tax],[R.base==null||R.withTax==null?null:R.withTax-R.base,'pctB',`${c}27-${c}26`],
-      [R.base==null?null:Math.pow(1+R.base,1/12)-1,'pct4',`(1+${c}26)^(1/12)-1`],[R.withTax==null?null:Math.pow(1+R.withTax,1/12)-1,'pct4',`(1+${c}27)^(1/12)-1`],
-      [R.grid,'pct',f.chk]]; };
-  const ry=res('Y',Y), rm=res('M',M);
-  const lab=['เบี้ยที่จ่ายทั้งหมด (บาท)','เงินคืนและเงินครบสัญญา (บาท)','ภาษีที่ประหยัดได้รวม (บาท)','ส่วนต่างที่ได้ ไม่รวมภาษี (บาท)','ส่วนต่างที่ได้ รวมภาษี (บาท)','IRR ต่อปี ไม่รวมภาษี (XIRR)','IRR ต่อปี รวมภาษี (XIRR)','ส่วนเพิ่มจากภาษี (ต่อปี)','อัตราต่อเดือน ไม่รวมภาษี','อัตราต่อเดือน รวมภาษี','ตรวจทานด้วย IRR ตามงวด ไม่รวมภาษี'];
+  const f=irrFormulas(R,F,{net:'B23',base:'B24',chk:'B27'});
+  const res=[['เบี้ยที่จ่ายทั้งหมด (บาท)',R.prem,'num',f.prem],['เงินคืนและเงินครบสัญญา (บาท)',R.recv,'num',f.recv],['ภาษีที่ประหยัดได้รวม (บาท)',R.saved,'num',f.saved],
+    ['ส่วนต่างที่ได้ ไม่รวมภาษี (บาท)',R.recv-R.prem,'num','B20-B19'],['ส่วนต่างที่ได้ รวมภาษี (บาท)',R.recv-R.prem+R.saved,'num','B20-B19+B21'],
+    ['IRR ต่อปี ไม่รวมภาษี (XIRR)',R.base,'pctB',f.base],['IRR ต่อปี รวมภาษี (XIRR)',R.withTax,'pctB',f.tax],['ส่วนเพิ่มจากภาษี (ต่อปี)',R.base==null||R.withTax==null?null:R.withTax-R.base,'pctB','B25-B24'],
+    ['ตรวจทานด้วย IRR ตามงวด ไม่รวมภาษี',R.grid,'pct',f.chk]];
   const agent=lGet('aia_agent_name')||'';
   const kv=(k,v,s,f,n)=>[C(k,'label'),C(v,s,f),C(n||'','txt')];
   const notes=[...IRR_XNOTES,...(plan.floor?[IRR_NOTE_FLOOR]:[]),...(IRR_CI.includes(p.id)?[IRR_NOTE_CI]:[])];
   const sum=[[C('สรุป IRR ของแบบประกัน','title')],[C(p.th,'sec')],[C(p.en+(agent?' ผู้เสนอ: '+agent:''),'txt')],[],
-    [C('ข้อมูลที่ใช้คำนวณ','sec')],kv('อายุและเพศ',irrWho(o),'inTxt'),kv('แบบชำระเบี้ย','จ่าย '+plan.pay+' ปี','inTxt'),
-    kv('ทุนประกัน (บาท)',o.sa,'inNum'),kv('อัตราเบี้ยรายปีต่อทุน 1,000',o.prem/o.sa*1000,'inRate'),kv('เบี้ยรายปี (บาท)',o.prem,'num2',`ROUND(B8*B9/1000,2)`),kv('ตัวคูณเบี้ยรายเดือน',o.factor,'inRate'),
-    kv('เบี้ยรายเดือน (บาท)',M.inst,'num2','ROUND(B10*B11,2)'),kv('วันที่เริ่มสัญญา',irrSerial(o.start),'inDate'),[C('ภาษี','sec')],
+    [C('ข้อมูลที่ใช้คำนวณ','sec')],kv('อายุและเพศ',irrWho(o),'inTxt'),kv('แบบชำระเบี้ย','จ่ายรายปี '+plan.pay+' ปี','inTxt'),
+    kv('ทุนประกัน (บาท)',o.sa,'inNum'),kv('อัตราเบี้ยรายปีต่อทุน 1,000',o.prem/o.sa*1000,'inRate'),kv('เบี้ยรายปี (บาท)',o.prem,'num2','ROUND(B8*B9/1000,2)'),
+    kv('วันที่เริ่มสัญญา',irrSerial(o.start),'inDate'),[C('ภาษี','sec')],
     kv('สิทธิลดหย่อนที่เหลือต่อปี (บาท)',o.cap,'inNum'),kv('ขั้นภาษีสูงสุด',o.tax.rate,'inPct',null,IRR_XTAX[0]),kv('เงินได้สุทธิก่อนหักเบี้ยนี้ (บาท)',o.tax.net,'inNum',null,IRR_XTAX[1]),kv('วันที่ได้ประโยชน์ทางภาษี',o.when==='next'?1:2,'inInt',null,IRR_XTAX[2]),
-    [],[C('ผลลัพธ์','head'),C('จ่ายเบี้ยรายปี','head'),C('จ่ายเบี้ยรายเดือน','head')],
-    ...lab.map((l,i)=>[C(l,i>=5&&i<=7?'lblB':'label'),C(...ry[i]),C(...rm[i])]),[],[C('เงื่อนไขการคำนวณ','sec')],...notes.map(n=>[C(n,'note')])];
+    [],[C('ผลลัพธ์','head'),C('จ่ายเบี้ยรายปี','head')],
+    ...res.map(([l,v,s,f])=>[C(l,s==='pctB'?'lblB':'label'),C(v,s,f)]),[],[C('เงื่อนไขการคำนวณ','sec')],...notes.map(n=>[C(n,'note')])];
   const n0=sum.length-notes.length+1, heights={1:28}; notes.forEach((_,i)=>{ heights[n0+i]=30; });
-  return [{name:'สรุป IRR',rows:sum,cols:[40,21,21,26],heights,merges:notes.map((_,i)=>`A${n0+i}:D${n0+i}`)},flow(Y,'Y'),flow(M,'M'),{name:'ภาษี',rows:taxRows,cols:[15,18,18,17,18,3,3,19,10,24],land:true,heights:{1:26}}];
+  return [{name:'สรุป IRR',rows:sum,cols:[40,21,47],heights,merges:notes.map((_,i)=>`A${n0+i}:C${n0+i}`)},
+    {name:'กระแสเงินสด',rows:irrFlowRows(R,'กระแสเงินสด จ่ายเบี้ยรายปี',ref,tx,plan.floor),cols:[12,13,38,16,13,18,16,20,20],freeze:IRR_HR,land:true,heights:{1:26,3:34}},
+    {name:'ภาษี',rows:taxRows,cols:[15,18,18,17,18,3,3,19,10,24],land:true,heights:{1:26}}];
 }
 /* ไฟล์เทียบหลายแบบ: ชีตแรกคือข้อมูลร่วมและตารางเทียบ แล้วหนึ่งชีตต่อหนึ่งแบบ (กระแสเงินสดและภาษี) */
 function irrCmpWorkbook(L){
-  const C=irrC, S="'เปรียบเทียบ'!", o=L.o, month=o.freq==='month', HR=17, N=16;
-  const com={start:'$B$7',tr:'$B$10',net:'$B$11',when:'$B$12'}; for(const k in com) com[k]=S+com[k];
+  const C=irrC, S="'เปรียบเทียบ'!", o=L.o, HR=15;
+  const com={start:'$B$5',tr:'$B$8',net:'$B$9',when:'$B$10'}; for(const k in com) com[k]=S+com[k];
   const bkt=irrBrackets(), nb=bkt.length-2, bk={lo:"'ขั้นภาษี'!$A$3:$A$"+(2+nb),step:"'ขั้นภาษี'!$C$3:$C$"+(2+nb)};
   const kv=(k,v,s,f,n)=>[C(k,'label'),C(v,s,f),C(n||'','txt')];
-  const rows=[[C('เปรียบเทียบ IRR ของแบบประกัน','title')],[C(irrWho(o)+' จ่ายเบี้ย'+(month?'รายเดือน':'รายปี')+(lGet('aia_agent_name')?' ผู้เสนอ: '+lGet('aia_agent_name'):''),'txt')],[],
-    [C('ข้อมูลร่วมของทุกแบบ','sec')],kv('งวดจ่ายเบี้ย',month?'รายเดือน':'รายปี','inTxt'),kv('ตัวคูณเบี้ยรายเดือน',o.factor,'inRate'),kv('วันที่เริ่มสัญญา',irrSerial(o.start),'inDate'),
+  const rows=[[C('เปรียบเทียบ IRR ของแบบประกัน','title')],[C(irrWho(o)+' จ่ายเบี้ยรายปี'+(lGet('aia_agent_name')?' ผู้เสนอ: '+lGet('aia_agent_name'):''),'txt')],[],
+    [C('ข้อมูลร่วมของทุกแบบ','sec')],kv('วันที่เริ่มสัญญา',irrSerial(o.start),'inDate'),
     kv('สิทธิลดหย่อนประกันชีวิตต่อปี (บาท)',o.capL,'inNum'),kv('สิทธิลดหย่อนบำนาญต่อปี (บาท)',o.capA,'inNum'),kv('ขั้นภาษีสูงสุด',o.tax.rate,'inPct',null,IRR_XTAX[0]),
     kv('เงินได้สุทธิก่อนหักเบี้ย (บาท)',o.tax.net,'inNum',null,IRR_XTAX[1]),kv('วันที่ได้ประโยชน์ทางภาษี',o.when==='next'?1:2,'inInt',null,IRR_XTAX[2]),[],
     [C('ช่องสีเหลืองแก้ได้ ผลลัพธ์ทุกช่องเป็นสูตรและคำนวณใหม่เอง','txt')],[C('ภาษีคิดทีละแบบ เหมือนซื้อแบบนั้นแบบเดียว ถ้าซื้อหลายแบบพร้อมกันต้องแบ่งสิทธิลดหย่อน','txt')],[],
-    ['แบบประกัน','หมวด','จ่ายเบี้ย (ปี)','ถือจนครบ (ปี)','ทุนประกัน','เบี้ยรายปีต่อทุน 1,000','เบี้ยรายปี',month?'เบี้ยต่อเดือน':'เบี้ยต่องวด','เบี้ยที่จ่ายทั้งหมด','เงินคืนและเงินครบสัญญา','ภาษีที่ประหยัด','ส่วนต่างที่ได้ รวมภาษี','IRR ไม่รวมภาษี','IRR รวมภาษี','ส่วนเพิ่มจากภาษี','ตรวจทานด้วย IRR ตามงวด'].map(t=>C(t,'head'))];
+    ['แบบประกัน','หมวด','จ่ายเบี้ย (ปี)','ถือจนครบ (ปี)','ทุนประกัน','เบี้ยรายปีต่อทุน 1,000','เบี้ยรายปี','เบี้ยที่จ่ายทั้งหมด','เงินคืนและเงินครบสัญญา','ภาษีที่ประหยัด','ส่วนต่างที่ได้ รวมภาษี','IRR ไม่รวมภาษี','IRR รวมภาษี','ส่วนเพิ่มจากภาษี','ตรวจทานด้วย IRR ตามงวด'].map(t=>C(t,'head'))];
   const sheets=[], used=new Set();
   L.rows.forEach((x,i)=>{ const n=HR+1+i, R=x.R, tx={pre:'',c:['K','L','M','N','O'],top:IRR_HR+1};
     let name=(i+1)+' '+x.p.en.replace(/^AIA /,'').replace(/\s*\([^)]*\)/g,'')+(x.p.terms.length>1?' '+(TERMNAME[x.term]||x.term):''); name=name.replace(/[\\/?*[\]:']/g,'-').slice(0,31).trim(); used.add(name);
-    const flow=`'${name}'!`, ref={sa:S+'$E$'+n,prem:S+'$H$'+n,inst:S+'$H$'+n,start:com.start,cap:S+(x.p.cat==='annuity'?'$B$9':'$B$8'),tr:com.tr,net:com.net,when:com.when};
-    const f=irrFormulas(R,flow,{net:'L'+n,base:'M'+n,chk:'P'+n});
+    const flow=`'${name}'!`, ref={sa:S+'$E$'+n,prem:S+'$G$'+n,start:com.start,cap:S+(x.p.cat==='annuity'?'$B$7':'$B$6'),tr:com.tr,net:com.net,when:com.when};
+    const f=irrFormulas(R,flow,{net:'K'+n,base:'L'+n,chk:'O'+n});
     rows.push([C(irrCmpName(x),'label'),C(IRR_CATSHORT[x.p.cat],'ctr'),C(x.plan.pay,'int'),C(x.plan.N,'int'),C(x.o.sa,'inNum'),C(x.o.prem/x.o.sa*1000,'inRate'),C(x.o.prem,'num2',`ROUND(E${n}*F${n}/1000,2)`),
-      C(R.inst,'num2',month?`ROUND(G${n}*$B$6,2)`:`G${n}`),C(R.prem,'num',f.prem),C(R.recv,'num',f.recv),C(R.saved,'num',f.saved),C(R.recv-R.prem+R.saved,'num',`J${n}-I${n}+K${n}`),
-      C(R.base,'pctB',f.base),C(R.withTax,'pctB',f.tax),C(R.base==null||R.withTax==null?null:R.withTax-R.base,'pctB',`N${n}-M${n}`),C(R.grid,'pct',f.chk)]);
+      C(R.prem,'num',f.prem),C(R.recv,'num',f.recv),C(R.saved,'num',f.saved),C(R.recv-R.prem+R.saved,'num',`I${n}-H${n}+J${n}`),
+      C(R.base,'pctB',f.base),C(R.withTax,'pctB',f.tax),C(R.base==null||R.withTax==null?null:R.withTax-R.base,'pctB',`M${n}-L${n}`),C(R.grid,'pct',f.chk)]);
     const fr=irrFlowRows(R,x.p.en+' ('+(TERMNAME[x.term]||x.term)+')',ref,tx,x.plan.floor);
     const put=(r,cells)=>{ const row=fr[r]||(fr[r]=[]); while(row.length<10) row.push(null); row.push(...cells); };
     put(1,[C('ภาษีที่ประหยัดได้ต่อปีภาษี','sec')]); put(2,IRR_TAXHEAD.map(t=>C(t,'head'))); irrTaxRows(R,'',ref,tx,bk).forEach((r,k)=>put(IRR_HR+k,r));
@@ -473,7 +451,7 @@ function irrCmpWorkbook(L){
   const fl=L.rows.some(x=>x.plan.floor), ci=L.rows.some(x=>IRR_CI.includes(x.p.id));
   const notes=[...IRR_XNOTES.slice(1),...(fl?[IRR_NOTE_FLOORS]:[]),...(ci?[IRR_NOTE_CI]:[]),IRR_NOTE_HOLD];
   rows.push([],[C('เงื่อนไขการคำนวณ','sec')],...notes.map(n=>[C(n,'txt')]));
-  return [{name:'เปรียบเทียบ',rows,cols:[46,18,11,11,16,14,15,15,17,18,15,17,13,13,13,15],land:true,heights:{1:28,[HR]:50}},...sheets,{name:'ขั้นภาษี',rows:bkt,cols:[20,12,26]}];
+  return [{name:'เปรียบเทียบ',rows,cols:[46,18,11,11,16,14,15,17,18,15,17,13,13,13,15],land:true,heights:{1:28,[HR]:50}},...sheets,{name:'ขั้นภาษี',rows:bkt,cols:[20,12,26]}];
 }
 function irrXlsx(sheets){
   const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', O='http://schemas.openxmlformats.org/', RT=O+'officeDocument/2006/relationships';
