@@ -507,6 +507,76 @@ tfoot td{background:#F9FAFB;border-top:1px solid #C9CED6;font-weight:700}
  .pghead{display:none!important}
  .wrap{padding:12px 0}
 }
+
+/* คำนวณ IRR */
+.irrwrap{display:grid;grid-template-columns:minmax(260px,330px) minmax(0,1fr);gap:16px;align-items:start}
+.irrout{display:flex;flex-direction:column;gap:14px;min-width:0}
+.irrout .sumrow{margin:0;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:640px){.irrout .sumrow{gap:8px}.irrout .sumcard{padding:12px 10px}.irrout .sumcard .v{font-size:20px}}
+.irrform h4.irrh{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.irrform .incgrid{align-items:start}
+.irrform .fld{margin:10px 0}
+.irrform .fld input,.irrform .fld select{width:100%;min-width:0;border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-family:inherit;font-size:14px;background:#fff;color:var(--ink)}
+.irrform .fld input:not([type=date]){text-align:right;font-variant-numeric:tabular-nums}
+.irrform :is(input,select):focus,.irrflow:focus-visible,.irrbtns button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.irrform input::placeholder{color:var(--mut)}
+.irrsay{margin:0 0 12px;max-width:70ch;line-height:1.7}
+.irrbtns{display:flex;gap:8px;flex-wrap:wrap}
+.irrup{color:#127A3E!important}
+.irrscroll{overflow-x:auto}
+.irrflow{max-height:420px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.irrtbl{font-size:13px}
+.irrtbl thead th{background:#F9FAFB}
+.irrtbl tbody th{position:static;background:none;color:var(--ink);font-size:13px;font-weight:500}
+.irrtbl :is(td,th):first-child{text-align:left!important}
+.irrflow .irrtbl :is(td,th):nth-child(2){text-align:left}
+.irrtbl:not(.irrflow .irrtbl) :is(td,th):nth-child(2){text-align:right}
+.irrtbl .irrsel>*{background:var(--gy);font-weight:700}
+.irrnote{margin:0;padding-left:18px;font-size:13px;color:var(--mut);line-height:1.7}
+.irrtbl :is(td,th){white-space:normal}.irrtbl .num,.irrtbl td:first-child{white-space:nowrap}
+@media(max-width:1180px){
+ .irrwrap,.irrform{display:flex;flex-direction:column;align-items:stretch}
+ .irrform{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 16px;align-items:start}
+ .irrform h4{grid-column:1/-1}
+ .irrout{display:contents}
+ .irrout .sumrow{order:-1;position:sticky;top:var(--hdh,0px);z-index:6;background:var(--bg);padding:8px 0}
+}
+.irrmode{display:inline-flex;gap:4px;padding:4px;margin:0 0 14px;background:#fff;border:1px solid var(--line);border-radius:999px}
+.irrmode button{border:0;background:none;border-radius:999px;padding:10px 18px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+.irrmode button[aria-pressed=true]{background:#111318;color:#fff;font-weight:600}
+.irrmode button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.irrwrap .only2,.irrwrap.cmp .only1{display:none!important}.irrwrap.cmp .only2{display:block!important}
+.irrwrap.cmp{display:flex;flex-direction:column;align-items:stretch}
+.irrwrap.cmp .irrform{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 16px;align-items:start}
+.irrwrap.cmp .irrform :is(h4,.irrpick){grid-column:1/-1}
+.irrpick{margin:0 0 8px}
+.irrgrp{border:0;border-top:1px solid var(--line);margin:0;padding:12px 0 8px;min-width:0}
+.irrgrp legend{float:left;width:100%;padding:0;margin-bottom:4px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:12px}
+.irrgrp legend button{border:0;background:none;padding:8px 4px;font:inherit;font-size:12.5px;font-weight:500;color:var(--red);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.irrgrp legend button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+.irrchk{clear:both;display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:0 14px}
+.irrchk label{display:flex;align-items:center;gap:9px;min-height:36px;font-size:13.5px;cursor:pointer}
+.irrchk input{width:18px;height:18px;margin:0;accent-color:var(--red);flex:none}
+.irrcmphd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:10px}.irrcmphd h4{margin:0}
+.irrcmphd label{font-size:13px;color:var(--mut)}.irrcmphd select{border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:inherit;font-size:14px;background:#fff;color:var(--ink);margin-left:6px}
+.irrflow.irrcmp{max-height:min(74vh,720px)}
+.irrcmp .irrtbl{min-width:940px}
+.irrcmp .irrtbl :is(td,th){vertical-align:middle;padding-left:8px;padding-right:8px}
+.irrcmp .irrtbl thead th{text-align:right;vertical-align:bottom;z-index:3}
+.irrcmp .irrtbl :is(td,th):nth-child(2){text-align:right}
+.irrcmp .irrtbl :is(th,td):first-child{position:sticky;left:0;background:#fff;min-width:185px;box-shadow:1px 0 0 var(--line)}
+.irrcmp .irrtbl thead th:first-child{background:#F9FAFB;z-index:4}
+.irrcmp small{display:block;font-size:12px;font-weight:400;color:var(--mut);line-height:1.5}
+.irrcmp input{width:104px;border:1px solid var(--line);border-radius:8px;padding:8px;font:inherit;font-size:13px;text-align:right;font-variant-numeric:tabular-nums;background:#fff;color:var(--ink)}
+.irrcmp input:focus{outline:2px solid var(--red);outline-offset:1px}
+.irrcmp .irrkey{font-weight:700;font-size:14px}
+.irrcmp .irrbad{color:#A3380B;text-align:left!important;white-space:normal!important}
+.irrcmp .irract{display:flex;gap:4px;justify-content:flex-end}.irrcmp .irrtbl tbody small:empty{display:none}
+.irrcmp .irract button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 12px;font:inherit;font-size:12.5px;color:var(--ink);cursor:pointer;white-space:nowrap}
+.irrcmp .irract button:hover{background:var(--gy)}.irrcmp .irract button:focus-visible{outline:2px solid var(--red);outline-offset:1px}
+#irrSay{white-space:pre-line}
+@media(max-width:640px){.irrchk label{min-height:42px}.irrmode{display:flex}.irrmode button{flex:1;padding:10px 8px}.irrcmp .irrtbl :is(th,td):first-child{min-width:142px;max-width:142px}.irrcmp input{font-size:16px;width:124px}.irrcmphd select{font-size:16px}}
+@media(max-width:640px){.irrout .taxbox{padding:14px 12px}.irrtbl :is(td,th){padding:7px 5px;font-size:12px}.irrtbl tbody th{font-size:12px}.irrflow .irrtbl td:first-child{white-space:normal;min-width:4.6em}}
 </style>
 <link rel="stylesheet" href="ai/ai.css?v=1">
 </head>
@@ -537,6 +607,7 @@ tfoot td{background:#F9FAFB;border-top:1px solid #C9CED6;font-weight:700}
   <div class="snav-cap">ข้อมูลประกอบ</div>
   <div class="tab" data-tab="funds" onclick="switchTab('funds')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></svg><span class="lb">กองทุน</span></div>
   <div class="tab" data-tab="tax" onclick="switchTab('tax')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></svg><span class="lb">วางแผนภาษี</span></div>
+  <div class="tab" data-tab="irr" onclick="switchTab('irr')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M7.5 5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5M16.5 14a2.5 2.5 0 1 0 0 5a2.5 2.5 0 1 0 0-5"/></svg><span class="lb">คำนวณ IRR</span></div>
   <div class="tab" data-tab="health" onclick="switchTab('health')"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2.5-5 4 10 2.5-5H21"/></svg><span class="lb">ตรวจสุขภาพ</span></div>
   <a class="tab tab-link" href="https://www.aia.co.th/th/health-wellness/aia-smart-network" target="_blank" rel="noopener noreferrer" aria-label="AIA Smart Network (เปิดแท็บใหม่)" title="เปิดหน้า AIA Smart Network บนเว็บ AIA ในแท็บใหม่"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V8l8-4.5L20 8v13M2.5 21h19M12 8.5v5M9.5 11h5M10 21v-3.5h4V21"/></svg><span class="lb">AIA Smart Network</span><svg class="ic ext" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9.5 8H16v6.5"/></svg></a>
   <div class="snav-cap agentcap">สำหรับตัวแทน</div>
@@ -684,6 +755,8 @@ tfoot td{background:#F9FAFB;border-top:1px solid #C9CED6;font-weight:700}
    <button type="button" onclick="document.getElementById('taxResult').scrollIntoView({behavior:'smooth',block:'start'})">ดูรายละเอียด</button>
   </div>
  </div>
+
+ <div class="panel" id="p-irr"><div id="irrRoot"></div></div>
 
  <div class="panel" id="p-funds">
   <div class="hint">กองทุนรวมภายใต้กรมธรรม์ <b>ยูนิตลิงค์</b> ของเอไอเอ จัดการโดย AIA Investment Management ข้อมูล NAV และผลตอบแทนดึงจาก <b>Finnomena</b> <span id="fundsAsOf"></span><br>กด <b>Fact Sheet</b>, <b>หนังสือชี้ชวน</b> หรือ <b>AIAIM</b> เพื่อเปิดเอกสารทางการของกองทุนจาก aiaim.co.th<br>ผลการดำเนินงานในอดีตไม่ได้รับรองผลในอนาคต การลงทุนมีความเสี่ยง โปรดศึกษาก่อนตัดสินใจ</div>
@@ -1245,6 +1318,7 @@ function switchTab(name){
   document.querySelectorAll('.panel').forEach(x=>x.classList.remove('on'));
   document.getElementById('p-'+name).classList.add('on');
   if(name==='funds') renderFunds();
+  if(name==='irr'){ irrInit(); setHeaderVar(); }
   if(name==='health') renderHealth();
   if(AI_FILES[name]) openAi(name);
   if(scrollY>0) scrollTo(0,0);
@@ -1483,7 +1557,6 @@ function sheetXml(rows){
 <worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>${r}</sheetData></worksheet>`;
 }
 function buildXlsx(rows){
-  const enc=new TextEncoder();
   const files=[
    ['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>'],
    ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
@@ -1491,6 +1564,10 @@ function buildXlsx(rows){
    ['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>'],
    ['xl/worksheets/sheet1.xml',sheetXml(rows)],
   ];
+  return zipStore(files);
+}
+function zipStore(files){
+  const enc=new TextEncoder();
   let chunks=[], central=[], offset=0;
   function u32(n){return [n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255];}
   function u16(n){return [n&255,(n>>>8)&255];}
@@ -1592,7 +1669,7 @@ function benefitSchedule(id,o){
    const annualPrem=(prem!=null&&y<=pay)?prem:0; cumPrem+=annualPrem;
    let recvThis=0,death=null;
    if(isAnn){ const inAnn=a>=spec.annuity.fromAge&&a<=spec.annuity.toAge; const apct=(spec.annuity.pctPerYear&&typeof spec.annuity.pctPerYear==='object')?spec.annuity.pctPerYear[gender]:spec.annuity.pctPerYear; recvThis=inAnn?apct/100*sa:0; death=a<spec.annuity.fromAge?spec.deathBeforeAnnuityPctOfPremium/100*cumPrem:null; }
-   else { const paidBefore=cumRecv; recvThis=cashbackPctOf(spec,y,age)/100*sa; if(matY===y&&spec.maturity) recvThis+=spec.maturity.pct/100*sa; death=deathPctOf(spec,y)/100*sa; if(spec.deathPremPct) death=Math.max(death, spec.deathPremPct/100*cumPrem-paidBefore); }
+   else { const paidBefore=cumRecv; recvThis=cashbackPctOf(spec,y,age)/100*sa; if(matY===y&&spec.maturity) recvThis+=Math.max(spec.maturity.pct/100*sa, spec.matFloor?cumPrem-(spec.matFloor==='net'?paidBefore:0):0); death=deathPctOf(spec,y)/100*sa; if(spec.deathPremPct) death=Math.max(death, spec.deathPremPct/100*cumPrem-paidBefore); }
    cumRecv+=recvThis;
    const surrender=surAvail?(spec.surrender.per1000[Math.min(y,spec.surrender.per1000.length)-1]*sa/1000):null;
    const recoverable=(spec.type==='protection')?surrender:cumRecv;
@@ -1666,7 +1743,7 @@ function valControlsHtml(id){ const d=valDefaults(id),p=byId[id];
   <label style="font-size:12.5px">อายุ <input id="valAge" type="number" min="0" max="80" value="${d.age}" style="width:54px;padding:5px;text-align:center" oninput="renderValSec('${id}')"></label>
   <label style="font-size:12.5px">เพศ <select id="valGender" onchange="renderValSec('${id}')" style="padding:5px"><option value="M" ${d.gender==='M'?'selected':''}>ชาย</option><option value="F" ${d.gender==='F'?'selected':''}>หญิง</option></select></label>
   <label style="font-size:12.5px">ทุนประกัน <input id="valSA" type="text" inputmode="numeric" value="${fmt(d.sa)}" style="width:112px;padding:5px;text-align:right" oninput="grpCaret(this);renderValSec('${id}')"></label>
-  ${termSel}</div>`; }
+  ${termSel}${typeof irrPlan==='function'&&irrPlan(id,{age:35,gender:'F',sa:1000000,term:p.terms[0]})?`<button type="button" class="b-detail" onclick="openIrrFromVal('${id}')">คำนวณ IRR</button>`:''}</div>`; }
 function renderValSec(id){
  const sec=document.getElementById('valSec'); if(!sec) return;
  if(!document.getElementById('valSA')) sec.innerHTML=valControlsHtml(id)+'<div id="valBody"></div>';
@@ -1848,6 +1925,32 @@ const PLINK = {"20pay_life":{"br":"https://www.aia.co.th/content/dam/th-wise/ima
   });
 })();
 
+/* ===== เพิ่ม 22 ธ.ค. 2569: AIA 5Pay10 (Non Par) ที่มา: โบรชัวร์ SU0215427-01/01/2023 ===== */
+(function(){
+  const p={id:'5pay10', cat:'saving', th:'เอไอเอ 5 เพย์ 10 (ไม่มีเงินปันผล)', en:'AIA 5Pay10 (Non Par)',
+    entry:'16 ถึง 60 ปี', minSA:20000, maxSA:1000000, premiumModel:'per1000', terms:['5pay'],
+    hl:['สะสมทรัพย์ 10 ปี ชำระเบี้ย 5 ปี',
+        'เงินคืน 4% ของทุน ทุกสิ้นปีที่ 2 ถึง 9 และเงินครบสัญญา 468% ของทุน รวม 500%',
+        'คุ้มครองชีวิต 100% ของทุนในปีแรก เพิ่มปีละ 100% จนถึง 500% ตั้งแต่ปีที่ 5',
+        'แถมสัญญาเพิ่มเติมอุบัติเหตุ ADB สูงสุด 500% ของทุน ไม่เกิน 1 ล้านบาทต่อราย',
+        'ทุนประกัน 20,000 ถึง 1,000,000 บาท เบี้ยเท่ากันทั้งชายและหญิง',
+        'เบี้ยเฉพาะส่วนที่เข้าเงื่อนไขลดหย่อนภาษีได้สูงสุด 100,000 บาท']};
+  DATA.catalog.push(p); byId[p.id]=p;
+  const r={}; for(let a=16;a<=60;a++) r[a]=a<=40?870:a<=55?880:900;
+  DATA.premiums[p.id]={model:'per1000',unisex:true,minSA:20000,discount:[],terms:{'5pay':{M:r}}};
+  BEN[p.id]={type:'saving',coverYears:10,defaultSA:1000000,
+    death:[{f:1,t:1,pct:100},{f:2,t:2,pct:200},{f:3,t:3,pct:300},{f:4,t:4,pct:400},{f:5,t:10,pct:500}],
+    cashback:{annualPct:4,from:2,to:9},maturity:{yr:10,pct:468},surrender:{available:false},
+    src:'ตรวจกับโบรชัวร์: ชายอายุ 35 ทุน 1,000,000 เบี้ย 870,000/ปี รวม 4,350,000 รับรวม 5,000,000 บาท',
+    notes:['ถ้าฝากเงินคืนไว้กับบริษัท ตัวอย่างในโบรชัวร์รับรวม 5,014,741 บาทที่ดอกเบี้ย 1% และ 5,018,535 บาทที่ 1.25% (ไม่รับรองอัตรา)']};
+  COVKIND[p.id]='life'; TAXCAT_LIFE.push(p.id);
+  // เงินครบสัญญาอายุ 99 ของแบบโรคร้ายแรง (โบรชัวร์ CI SuperCare, CI SuperCare Prestige, CI ProCare) กรณีไม่เคยเคลม
+  ['ci_supercare','ci_supercare_prestige','ci_procare'].forEach(k=>{ BEN[k].maturity={atAge:99,pct:100}; });
+  // เงินครบสัญญาไม่ต่ำกว่าเบี้ยหลักที่จ่ายไป: paid = เบี้ยทั้งหมด, net = เบี้ยหักเงินคืนที่รับแล้ว
+  ['paylife_plus','legacy_prestige_plus','10pay_life','15pay_life','ci_procare'].forEach(k=>{ BEN[k].matFloor='paid'; });
+  ['endowment_1525','excellent'].forEach(k=>{ BEN[k].matFloor='net'; });
+})();
+
 function docLinksHtml(id, compact){
   const L = PLINK[id];
   if(!L || !L.br) return '';
@@ -1998,6 +2101,7 @@ function li999DetailHtml(){
      '<div><label>จำนวนเงินเอาประกันภัย (บาท)</label><input id="l9SA" type="text" inputmode="numeric" value="'+fmt(sa)+'" style="width:126px;text-align:right" oninput="grpCaret(this);li999SyncSA()"></div>'+
      '<div><label>เบี้ยประกันภัยรายปี (บาท)</label><input id="l9Prem" type="text" inputmode="numeric" value="'+fmt(prem)+'" style="width:126px;text-align:right" oninput="grpCaret(this);li999SyncPrem()"></div>'+
      '<div><label>อัตราเบี้ยต่อทุน 1,000 บาท</label><input id="l9Rate" type="text" inputmode="decimal" value="'+rate.toFixed(2)+'" style="width:96px;text-align:right" oninput="li999SyncSA()"></div>'+
+     '<div><button type="button" class="b-detail" onclick="openIrrFrom999()">คำนวณ IRR</button></div>'+
      '<div class="agentonly"><label>เงื่อนไขคอมมิชชั่น</label><select id="l9Rider" onchange="renderLi999()">'+
        '<option value="high">เข้าเงื่อนไข (แนบ Rider ≥20% / ≥18,000 ต่อปี)</option><option value="low">ไม่เข้าเงื่อนไข</option></select></div>'+
    '</div>'+
@@ -2225,7 +2329,7 @@ const HC = {
     ] },
   r4note:'สัญญาเพิ่มเติมสุขภาพ (ค่ารักษาพยาบาล/ค่าชดเชยรายวัน) — <b>ตอบคำถามสุขภาพเสมอ</b> การเรียกตรวจขึ้นกับ<b>วงเงินสัญญาหลักที่แนบ</b> (ใช้เกณฑ์ ① หรือ ②) · เพดานค่าห้อง/ผลประโยชน์แยกตามอายุ (MKT49-2024) · หากดัชนีมวลกาย BMI > 30 อาจต้องส่งใบแพทย์',
   reg:{ 'lifetime_income_999':1,'20pay_life':1,'10pay_life':1,'15pay_life':1,'paylife_plus':1,'endowment_1525':1,'excellent':1,
-    'annuity_fix':1,'annuity_sure':1,'smart_wealth':1,'smart_select':1,'issara_plus':1,'wealth_max':1,'elite_income_prestige':1,'premier_income':1,'max3_index_815':1,'saving_sure':1,
+    'annuity_fix':1,'annuity_sure':1,'smart_wealth':1,'smart_select':1,'issara_plus':1,'wealth_max':1,'elite_income_prestige':1,'premier_income':1,'max3_index_815':1,'saving_sure':1,'5pay10':1,
     'legacy_prestige':2,'legacy_prestige_plus':2,'legacy_prestige_protection':2,'infinite_wealth_prestige':2,'ci_supercare_prestige':2,
     'ci_supercare':3,'ci_procare':3,'ci_plus':3,'multipay_ci_plus':3,'ci_top_up':3,
     'health_happy':4,'health_saver':4,'health_starter':4,'infinite_care':4,'hs_new':4,'ci_hero':4 },
@@ -2354,5 +2458,6 @@ function renderHealth(){
 document.getElementById('agentName').value = lGet('aia_agent_name')||'';
 renderChips(); renderGrid(); renderQuote(); applyMode(); loadTax(); renderTax(); renderFunds(); renderHealth();
 </script>
+<script src="irr.js?v=2"></script>
 </body>
 </html>
