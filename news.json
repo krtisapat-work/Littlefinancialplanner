@@ -1,71 +1,103 @@
 {
- "updated": "2026-12-24T01:24:36.879Z",
+ "updated": "2026-12-26T07:17:22.109Z",
  "sources": [
   {
    "id": "aia",
    "name": "AIA ข่าวประชาสัมพันธ์",
    "home": "https://www.aia.co.th/th/about-aia/media-centre/press-releases",
    "ok": true,
-   "last": "2026-12-24T01:24:36.879Z"
+   "last": "2026-12-26T07:17:22.109Z"
   },
   {
    "id": "card",
    "name": "AIA โปรบัตรเครดิต",
    "home": "https://www.aia.co.th/th/events-promotions/creditcards",
    "ok": true,
-   "last": "2026-12-24T01:24:36.879Z"
+   "last": "2026-12-26T07:17:22.109Z"
   },
   {
    "id": "camp",
    "name": "AIA โปรโมชัน",
    "home": "https://www.aia.co.th/th/events-promotions/promotions-rewards",
    "ok": true,
-   "last": "2026-12-24T01:24:36.879Z"
+   "last": "2026-12-26T07:17:22.109Z"
   },
   {
    "id": "pcc",
    "name": "ประชาชาติธุรกิจ",
    "home": "https://www.prachachat.net/finance",
    "ok": true,
-   "last": "2026-12-24T01:24:36.879Z"
+   "last": "2026-12-26T07:17:22.109Z"
   },
   {
    "id": "mt",
    "name": "มติชน",
    "home": "https://www.matichon.co.th/economy",
    "ok": true,
-   "last": "2026-12-24T01:24:36.879Z"
+   "last": "2026-12-26T07:17:22.109Z"
   },
   {
    "id": "kh",
    "name": "ข่าวหุ้น",
    "home": "https://www.kaohoon.com",
    "ok": true,
-   "last": "2026-12-24T01:24:36.879Z"
+   "last": "2026-12-26T07:17:22.109Z"
   },
   {
    "id": "mh",
    "name": "มิติหุ้น",
    "home": "https://www.mitihoon.com",
    "ok": true,
-   "last": "2026-12-24T01:24:36.879Z"
+   "last": "2026-12-26T07:17:22.109Z"
   },
   {
    "id": "iq",
    "name": "อินโฟเควสท์",
    "home": "https://www.infoquest.co.th",
    "ok": true,
-   "last": "2026-12-24T01:24:36.879Z"
+   "last": "2026-12-26T07:17:22.109Z"
   },
   {
    "id": "bi",
    "name": "The Bangkok Insight",
    "home": "https://www.thebangkokinsight.com",
    "ok": true,
-   "last": "2026-12-24T01:24:36.879Z"
+   "last": "2026-12-26T07:17:22.109Z"
   }
  ],
  "news": [
+  {
+   "src": "kh",
+   "cat": "ins",
+   "title": "TLI แจงปมประกันสุขภาพรักษามะเร็ง ย้ำคุ้มครองตามมาตรฐานใหม่-เงื่อนไขกรมธรรม์",
+   "date": "2026-12-25",
+   "url": "https://www.kaohoon.com/news/892076",
+   "seen": "2026-12-26"
+  },
+  {
+   "src": "kh",
+   "cat": "ins",
+   "title": "“อลิอันซ์” เปิดผลงานปี 69 ดูแลลูกค้าในไทยกว่า 2.99 ล้านกรมธรรม์",
+   "date": "2026-12-25",
+   "url": "https://www.kaohoon.com/finance/892063",
+   "seen": "2026-12-26"
+  },
+  {
+   "src": "kh",
+   "cat": "ins",
+   "title": "TQM ไฟเขียวควบ 2 บริษัทย่อย รวมธุรกิจนายหน้าประกันภัย คาดเสร็จ Q2/70",
+   "date": "2026-12-24",
+   "url": "https://www.kaohoon.com/finance/891888",
+   "seen": "2026-12-26"
+  },
+  {
+   "src": "mh",
+   "cat": "oic",
+   "title": "คปภ. ชูแผนกำกับเชิงรุกปี 70 รับมือภัยพิบัติ-ความเสี่ยงใหม่",
+   "date": "2026-12-24",
+   "url": "https://www.mitihoon.com/2026/12/24/707517/",
+   "seen": "2026-12-26"
+  },
   {
    "src": "kh",
    "cat": "ins",
@@ -280,22 +312,6 @@
    "title": "SUSCO ผนึก “กรุงไทยพานิชประกันภัย” ขยายบริการใหม่ เสริมแกร่งธุรกิจไลฟ์สไตล์",
    "date": "2026-11-11",
    "url": "https://www.kaohoon.com/pr/879906",
-   "seen": null
-  },
-  {
-   "src": "mh",
-   "cat": "oic",
-   "title": "คปภ. ผนึก ภาคประกันภัย ลุย Open Insurance ยกระดับบริการประชาชน",
-   "date": "2026-11-09",
-   "url": "https://www.mitihoon.com/2026/11/09/693955/",
-   "seen": null
-  },
-  {
-   "src": "mh",
-   "cat": "oic",
-   "title": "คปภ. ผนึกภาคประกันภัย เปิดใช้งาน Open Insurance อย่างเป็นทางการ เชื่อมโยงข้อมูลประกันภัยไทย",
-   "date": "2026-11-09",
-   "url": "https://www.mitihoon.com/2026/11/09/693938/",
    "seen": null
   },
   {
