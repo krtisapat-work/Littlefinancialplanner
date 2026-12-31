@@ -1,18 +1,18 @@
 {
- "updated": "2026-12-30T03:16:02.816Z",
+ "updated": "2026-12-31T17:31:04.611Z",
  "sources": [
   {
    "id": "aia",
    "name": "AIA ข่าวประชาสัมพันธ์",
    "home": "https://www.aia.co.th/th/about-aia/media-centre/press-releases",
    "ok": true,
-   "last": "2026-12-30T03:16:02.816Z"
+   "last": "2026-12-31T17:31:04.611Z"
   },
   {
    "id": "card",
    "name": "AIA โปรบัตรเครดิต",
    "home": "https://www.aia.co.th/th/events-promotions/creditcards",
-   "ok": true,
+   "ok": false,
    "last": "2026-12-30T03:16:02.816Z"
   },
   {
@@ -20,52 +20,60 @@
    "name": "AIA โปรโมชัน",
    "home": "https://www.aia.co.th/th/events-promotions/promotions-rewards",
    "ok": true,
-   "last": "2026-12-30T03:16:02.816Z"
+   "last": "2026-12-31T17:31:04.611Z"
   },
   {
    "id": "pcc",
    "name": "ประชาชาติธุรกิจ",
    "home": "https://www.prachachat.net/finance",
    "ok": true,
-   "last": "2026-12-30T03:16:02.816Z"
+   "last": "2026-12-31T17:31:04.611Z"
   },
   {
    "id": "mt",
    "name": "มติชน",
    "home": "https://www.matichon.co.th/economy",
    "ok": true,
-   "last": "2026-12-30T03:16:02.816Z"
+   "last": "2026-12-31T17:31:04.611Z"
   },
   {
    "id": "kh",
    "name": "ข่าวหุ้น",
    "home": "https://www.kaohoon.com",
    "ok": true,
-   "last": "2026-12-30T03:16:02.816Z"
+   "last": "2026-12-31T17:31:04.611Z"
   },
   {
    "id": "mh",
    "name": "มิติหุ้น",
    "home": "https://www.mitihoon.com",
    "ok": true,
-   "last": "2026-12-30T03:16:02.816Z"
+   "last": "2026-12-31T17:31:04.611Z"
   },
   {
    "id": "iq",
    "name": "อินโฟเควสท์",
    "home": "https://www.infoquest.co.th",
    "ok": true,
-   "last": "2026-12-30T03:16:02.816Z"
+   "last": "2026-12-31T17:31:04.611Z"
   },
   {
    "id": "bi",
    "name": "The Bangkok Insight",
    "home": "https://www.thebangkokinsight.com",
    "ok": true,
-   "last": "2026-12-30T03:16:02.816Z"
+   "last": "2026-12-31T17:31:04.611Z"
   }
  ],
  "news": [
+  {
+   "src": "mh",
+   "cat": "oic",
+   "title": "MTL จับมือสำนักงาน คปภ. และพันธมิตรชั้นนำ ร่วมส่งมอบความสุขและความอุ่นใจรับเทศกาลปีใหม่ 2570",
+   "date": "2026-12-30",
+   "url": "https://www.mitihoon.com/2026/12/30/708717/",
+   "seen": "2027-01-01"
+  },
   {
    "src": "kh",
    "cat": "oic",
@@ -307,14 +315,6 @@
    "seen": null
   },
   {
-   "src": "pcc",
-   "cat": "ins",
-   "title": "จากข่าวบุ๋ม ปนัดดา สู่คำถามประกันชีวิต 10 ล้าน ถ้าเงินมีปัญหา จะได้เงินคืนเท่าไร?",
-   "date": "2026-11-16",
-   "url": "https://www.prachachat.net/finance/news-2096999",
-   "seen": null
-  },
-  {
    "src": "aia",
    "cat": "aia",
    "title": "เอไอเอ เปิดตัวพรีเซนเตอร์ใหม่ “โอม - ปัณฑพล ประสารราชกิจ” ตัวแทนผู้บริหารยุคใหม่ร่วมถ่ายทอดแนวคิดการวางแผนชีวิตและการเงินระยะยาว ผ่านแบบประกัน “เอไอเอ ไลฟ์ไทม์ อินคัม 9/99 (มีเงินปันผล)",
@@ -540,16 +540,16 @@
    "seen": null
   },
   {
-   "title": "ซื้อประกันเอไอเอ รับ Central E-voucher มูลค่า 1,000 บาท",
-   "end": "2026-12-31",
-   "url": "https://liff.line.me/2008717560-72u1ODAS/promotions-rewards/dmtq426",
-   "seen": null
+   "title": "สิทธิพิเศษ ! ซื้อแบบประกันสุขภาพ/โรคร้ายแรง รับ Lotus’s E-voucher 1,000 บาท",
+   "end": "2027-03-31",
+   "url": "https://liff.line.me/2008717560-72u1ODAS/promotions-rewards/dmtq127",
+   "seen": "2027-01-01"
   },
   {
-   "title": "โครงการสำหรับลูกค้ายกเว้นเบี้ยประกันภัยหลักปีสุดท้าย",
-   "end": "2026-12-31",
-   "url": "https://www.aia.co.th/th/events-promotions/promotions-rewards/waive-lyp-q426",
-   "seen": null
+   "title": "ซื้อ AIA MAX 3 INDEX 8/15 (INDEX-LINKED)",
+   "end": "2027-03-31",
+   "url": "https://liff.line.me/2008717560-72u1ODAS/promotions-rewards/max3-dmtq127",
+   "seen": "2027-01-01"
   },
   {
    "title": "โครงการสำหรับลูกค้ากรมธรรม์ครบสัญญา รับฟรี บัตรของขวัญโลตัสเมื่อซื้อกรมธรรม์ใหม่",
