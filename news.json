@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-31T17:31:04.611Z",
+ "updated": "2027-01-01T09:25:01.629Z",
  "sources": [
   {
    "id": "aia",
    "name": "AIA ข่าวประชาสัมพันธ์",
    "home": "https://www.aia.co.th/th/about-aia/media-centre/press-releases",
    "ok": true,
-   "last": "2026-12-31T17:31:04.611Z"
+   "last": "2027-01-01T09:25:01.629Z"
   },
   {
    "id": "card",
@@ -20,52 +20,60 @@
    "name": "AIA โปรโมชัน",
    "home": "https://www.aia.co.th/th/events-promotions/promotions-rewards",
    "ok": true,
-   "last": "2026-12-31T17:31:04.611Z"
+   "last": "2027-01-01T09:25:01.629Z"
   },
   {
    "id": "pcc",
    "name": "ประชาชาติธุรกิจ",
    "home": "https://www.prachachat.net/finance",
    "ok": true,
-   "last": "2026-12-31T17:31:04.611Z"
+   "last": "2027-01-01T09:25:01.629Z"
   },
   {
    "id": "mt",
    "name": "มติชน",
    "home": "https://www.matichon.co.th/economy",
    "ok": true,
-   "last": "2026-12-31T17:31:04.611Z"
+   "last": "2027-01-01T09:25:01.629Z"
   },
   {
    "id": "kh",
    "name": "ข่าวหุ้น",
    "home": "https://www.kaohoon.com",
    "ok": true,
-   "last": "2026-12-31T17:31:04.611Z"
+   "last": "2027-01-01T09:25:01.629Z"
   },
   {
    "id": "mh",
    "name": "มิติหุ้น",
    "home": "https://www.mitihoon.com",
    "ok": true,
-   "last": "2026-12-31T17:31:04.611Z"
+   "last": "2027-01-01T09:25:01.629Z"
   },
   {
    "id": "iq",
    "name": "อินโฟเควสท์",
    "home": "https://www.infoquest.co.th",
    "ok": true,
-   "last": "2026-12-31T17:31:04.611Z"
+   "last": "2027-01-01T09:25:01.629Z"
   },
   {
    "id": "bi",
    "name": "The Bangkok Insight",
    "home": "https://www.thebangkokinsight.com",
    "ok": true,
-   "last": "2026-12-31T17:31:04.611Z"
+   "last": "2027-01-01T09:25:01.629Z"
   }
  ],
  "news": [
+  {
+   "src": "mt",
+   "cat": "oic",
+   "title": "ดีเดย์วันนี้ ประกันภัยรถยนต์ต้องระบุผู้ขับขี่ คปภ. แจง คนอื่นขับยังได้รับความคุ้มครอง",
+   "date": "2027-01-01",
+   "url": "https://www.matichon.co.th/economy/auto/news_6033670",
+   "seen": "2027-01-01"
+  },
   {
    "src": "mh",
    "cat": "oic",
